@@ -6497,9 +6497,9 @@ function mkVoice(c,m,o={}){const v={c,m,k:o.k==null?1:o.k,reverb:o.reverb??1,dj:
 /* ===== Reflector y Altura: clon exacto del motor nativo de DJ (engine.rs, 04-12-2026) =====
    Reflector: copia 3,5 ms después, −7 dB × d/(d+0,6), pasa-bajos 6 kHz (Q 0,707), misma dirección que la fuente; fundido ~50 ms.
    Altura («fuerte»): pesos arriba (el+10)/70 y abajo (10−el)/60 (0..1); EQ 8060 Hz Q2,3 +12·wu · 7140 Hz Q2,9 −15·wd · 4470 Hz Q0,56 +4,5·(wu−wd); ~60 ms.
-   Igual que en DJ: Reflector ENCENDIDO por defecto, Altura APAGADA (se recuerda la elección). */
-globalThis.ORB_DJX=globalThis.ORB_DJX||(()=>{const g=k=>{try{return localStorage.getItem("orbital."+k)}catch(e){return null}};
-  const S={reflector:g("reflector")!==null?g("reflector")==="1":true,altura:g("altura")==="1",voces:new Set()};
+   Igual que en DJ (05-12-2026, aprobado): REFLECTOR y ALTURA siempre encendidos, sin botones. Son parte de la configuración de la sala. */
+globalThis.ORB_DJX=globalThis.ORB_DJX||(()=>{
+  const S={reflector:true,altura:true,voces:new Set()};
   S.set=(k,on)=>{S[k]=!!on;try{localStorage.setItem("orbital."+k,on?"1":"0")}catch(e){}for(const v of S.voces){try{globalThis.orbDJX(v,v.c.currentTime,v.last||v._djxP||[0,0,1.6],true)}catch(e){}}};return S})();
 globalThis.orbDJXbuild=function(c,v){const X={};v.djx=X;const mono=n=>{n.channelCount=1;n.channelCountMode="explicit";n.channelInterpretation="speakers";return n};
   X.inp=v.mono;X.sum=mono(c.createGain());X.inp.connect(X.sum);/* v.mono sigue siendo la ENTRADA; v.djOut es la salida ya procesada */
