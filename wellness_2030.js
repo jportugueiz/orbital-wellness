@@ -644,7 +644,7 @@ const W30=(()=>{
     // marcar placa elegida
     qa("#w30 .w3-plate").forEach((b,i)=>{const g=L[i];if(!g)return;const on=g.key===sel;b.style.cssText=on?"color:#041015;background:"+g.color+";border-color:"+g.color+";box-shadow:0 0 16px "+g.color+"88":"color:"+g.color});
   }
-  function frame(){frameId=requestAnimationFrame(frame);paint()}
+  let _pt=0;function frame(){frameId=requestAnimationFrame(frame);const now=performance.now();if(document.hidden||now-_pt<125)return;_pt=now;paint()}
   function paint(){
     if(!root||root.hidden||view!=="sesion"||!orbsEl)return;
     const L=fuentes(),sig=L.map(f=>f.key).join("|")+"#"+(busy?1:0);
@@ -673,7 +673,7 @@ const W30=(()=>{
     /* 05-12-2026: en la Wellness original el Modo fácil deja la consola (#play) con «inert» y así bloquea los clics que esta capa
        hace en la Mesa (cargar sonidos, música, frecuencias). Mientras esta capa está activa la consola queda accesible por debajo. */
     {const libre=()=>{const p=document.querySelector("#play");if(p&&p.hasAttribute("inert")){p.removeAttribute("inert");p.removeAttribute("aria-hidden")}};
-     try{new MutationObserver(libre).observe(document.documentElement,{attributes:true,subtree:true,attributeFilter:["inert"]})}catch(e){}libre();setInterval(libre,1000)}
+     try{new MutationObserver(libre).observe(document.documentElement,{attributes:true,subtree:true,attributeFilter:["inert"]})}catch(e){}libre()}
     try{if(typeof MODO_SIMPLE!=="undefined"&&MODO_SIMPLE.hide)MODO_SIMPLE.hide()}catch(e){}
     const st2=document.createElement("style");st2.textContent="#msimple,#msVolverSimple{display:none!important}";document.head.append(st2);
     let lastW=innerWidth,rt=0;addEventListener("resize",()=>{if(Math.abs(innerWidth-lastW)<40)return;lastW=innerWidth;clearTimeout(rt);rt=setTimeout(()=>{if(!root.hidden&&!(drawer&&!drawer.hidden))render()},250)});
