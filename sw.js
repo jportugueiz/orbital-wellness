@@ -1,8 +1,8 @@
 /* ORBITAL · service worker para uso sin conexión. Versión 79efd128ceee (la pone build.py).
    - La página se pide primero a la red (así GitHub Pages actualiza normal); sin red, usa la copia guardada.
    - Canciones y sonidos ya escuchados se guardan para volver a sonar sin conexión. */
-const V="46f56f9b7509",SHELL="orbital-wellness-shell-"+V,MEDIA="orbital-wellness-media-v1";
-const CORE=["./","index.html","benzai-strip.js","orbital-spatial-worklet.js","orbital-spatial.wasm"];
+const V="w30-20261205b",SHELL="orbital-wellness-shell-"+V,MEDIA="orbital-wellness-media-v1";
+const CORE=["./","index.html","wellness_2030.js","manifest.webmanifest","benzai-strip.js","orbital-spatial-worklet.js","orbital-spatial.wasm"];
 const MEDIA_RE=/\/(audio-web|musica|sonidos[^/]*|fonts|inst|visuales|fondos_8d)\//;
 self.addEventListener("install",e=>{e.waitUntil(caches.open(SHELL).then(c=>Promise.all(CORE.map(u=>c.add(u).catch(()=>null)))))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("orbital-wellness-shell-")&&k!==SHELL).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
