@@ -6517,7 +6517,7 @@ globalThis.orbDJX=function(v,t,P,ramp){const X=v&&v.djx;if(!X)return;const S=glo
   T(X.eq[0].gain,12*wu,.03);T(X.eq[1].gain,-15*wd,.03);T(X.eq[2].gain,4.5*(wu-wd),.03)};
 function elevCue(v,t,P,ramp){if(!v.eHs)return;const u=clamp(P[1]/75,-1,1),up=Math.max(0,u),dn=Math.max(0,-u),x=v.dx||{hs:0,ls:0,pr:0};
   const S_=(p,x)=>{try{ramp?p.linearRampToValueAtTime(x,t):p.setValueAtTime(x,t)}catch(e){}};
-  S_(v.eHs.gain,4.5*up-6*dn+x.hs);S_(v.eN.frequency,6800+3400*up-1400*dn);S_(v.eN.gain,-(3+4*Math.abs(u)));S_(v.ePr.gain,2*up-1.5*dn+x.pr);S_(v.eLs.gain,2.5*dn-1.2*up+x.ls)}
+  S_(v.eHs.gain,x.hs);S_(v.eN.gain,0);S_(v.ePr.gain,x.pr);S_(v.eLs.gain,x.ls)}/* 06-12: sin el realce de elevación propio de Wellness; la altura es solo la de DJ (orbDJX) */
 // distancia de una voz: todo sale de distInfo (la misma función que ve la consola/IAH) y se programa con rampas lineales cortas → sin «zipper»
 function distApply(v,t,P,k,ramp){globalThis.orbDJX(v,t,P,ramp);const m=v.m,I=distInfo(P[2],m.space,m.hyper,P[0],P[1],v.ren),iso=m.iso;
   const S_=(p,x)=>{try{ramp?p.linearRampToValueAtTime(x,t):p.setValueAtTime(x,t)}catch(e){}};
@@ -25156,7 +25156,7 @@ function vPos(v,t,P,k,ramp){const CR=ORB.CRUCE,R0c=CR&&(ORB.cruceR?ORB.cruceR(P)
   const wet=iso==="dir"?0:1,fW=clamp((P[2]-1.5)/4,0,1),wR=wet*(v.wsR==null?1:v.wsR+(Math.max(v.wsR,.25)-v.wsR)*fW);
   const back=Math.max(0,-Math.cos(P[0]*D2R)),hyper=/^v10-/.test(v.ren)?m.hyper-1:0;
   set(v.rpd.delayTime,Math.min(.29,I.rev_pre));set(v.send.gain,I.rev_amp*(1+(.6+hyper)*back*Math.min(1,k))*wR*v.reverb*(globalThis.ORB_DJ_SALA||1)*(iso==="er"?0:1));v.di=I;/* ORB_DJ_SALA: sala dinámica por sección de IAH en vivo */
-  if(v.eHs){const e=clamp(P[1]/75,-1,1),up=Math.max(0,e),dn=Math.max(0,-e),x=v.dx;set(v.eHs.gain,4.5*up-6*dn+x.hs);set(v.eN.frequency,6800+3400*up-1400*dn);set(v.eN.gain,-(3+4*Math.abs(e)));set(v.ePr.gain,2*up-1.5*dn+x.pr);set(v.eLs.gain,2.5*dn-1.2*up+x.ls)}
+  if(v.eHs){const e=clamp(P[1]/75,-1,1),up=Math.max(0,e),dn=Math.max(0,-e),x=v.dx;set(v.eHs.gain,x.hs);set(v.eN.gain,0);set(v.ePr.gain,x.pr);set(v.eLs.gain,x.ls)}/* 06-12: altura solo la de DJ */
   const REF=ORB.DIST.REF;ORB.RENDS[v.ren].set(v,t,ORB.xyz(P[0],P[1],REF),[P[0],P[1],REF],k,ramp);v.last=P;globalThis.orbDJX(v,t,P,ramp)}
 
 /* Exporta los parámetros del MISMO vPos/v9Set para el motor C++; no decide movimientos. */
