@@ -6468,7 +6468,7 @@ function mkVoice(c,m,o={}){const v={c,m,k:o.k==null?1:o.k,reverb:o.reverb??1,dj:
   }else v.src.connect(v.lvl);
   v.mono=c.createGain();v.mono.channelCount=1;v.mono.channelCountMode="explicit";v.mono.channelInterpretation="speakers";v.lvl.connect(v.mono);
   // Doppler físico: retardo = d/343 (hasta 100 m = 0,29 s), con rampas → el tono sigue a la velocidad radial
-  v.sp=c.createGain();v.dop=c.createDelay(.35);v.dop.delayTime.value=D_REF/C_SND;v.mono.connect(v.dop);v.dop.connect(v.sp);// A/B: rama espacial
+  v.sp=c.createGain();v.dop=c.createDelay(.35);v.dop.delayTime.value=D_REF/C_SND;globalThis.orbDJXbuild(c,v);v.djOut.connect(v.dop);v.dop.connect(v.sp);// A/B: rama espacial · reflector y altura clonados del motor DJ (engine.rs 04-12)
   // distancia (tramo mono común): aire ISO 9613-1 (pasa-bajos Butterworth) → nivel 1/r; los envíos salen tras el aire y antes del nivel directo
   v.dAir=c.createBiquadFilter();v.dAir.type="lowpass";v.dAir.frequency.value=20000;v.dAir.Q.value=-3.01;v.sp.connect(v.dAir);
   v.dG=c.createGain();v.dG.gain.value=1;v.dAir.connect(v.dG);v.dx={hs:0,ls:0,pr:0};
@@ -6494,11 +6494,32 @@ function mkVoice(c,m,o={}){const v={c,m,k:o.k==null?1:o.k,reverb:o.reverb??1,dj:
   v.orig=c.createGain();v.orig.gain.value=0;v.oG=c.createGain();v.oD=c.createDelay(.35);v.oD.delayTime.value=D_REF/C_SND;v.lvl.connect(v.orig);v.orig.connect(v.oG);v.oG.connect(v.oD);v.oD.connect(m.dry);// el ancla sigue el nivel de la distancia (salvo en «Original»)
   if(v.dj)controlFilters(c,[v.dAir,v.eHs,v.eN,v.ePr,v.eLs,...v.ls,...v.ap]);
   v.last=null;return v}
+/* ===== Reflector y Altura: clon exacto del motor nativo de DJ (engine.rs, 04-12-2026) =====
+   Reflector: copia 3,5 ms después, −7 dB × d/(d+0,6), pasa-bajos 6 kHz (Q 0,707), misma dirección que la fuente; fundido ~50 ms.
+   Altura («fuerte»): pesos arriba (el+10)/70 y abajo (10−el)/60 (0..1); EQ 8060 Hz Q2,3 +12·wu · 7140 Hz Q2,9 −15·wd · 4470 Hz Q0,56 +4,5·(wu−wd); ~60 ms.
+   Igual que en DJ: Reflector ENCENDIDO por defecto, Altura APAGADA (se recuerda la elección). */
+globalThis.ORB_DJX=globalThis.ORB_DJX||(()=>{const g=k=>{try{return localStorage.getItem("orbital."+k)}catch(e){return null}};
+  const S={reflector:g("reflector")!==null?g("reflector")==="1":true,altura:g("altura")==="1",voces:new Set()};
+  S.set=(k,on)=>{S[k]=!!on;try{localStorage.setItem("orbital."+k,on?"1":"0")}catch(e){}for(const v of S.voces){try{globalThis.orbDJX(v,v.c.currentTime,v.last||v._djxP||[0,0,1.6],true)}catch(e){}}};return S})();
+globalThis.orbDJXbuild=function(c,v){const X={};v.djx=X;const mono=n=>{n.channelCount=1;n.channelCountMode="explicit";n.channelInterpretation="speakers";return n};
+  X.inp=v.mono;X.sum=mono(c.createGain());X.inp.connect(X.sum);/* v.mono sigue siendo la ENTRADA; v.djOut es la salida ya procesada */
+  X.d=c.createDelay(.01);X.d.delayTime.value=168/48000;X.lp=c.createBiquadFilter();X.lp.type="lowpass";X.lp.frequency.value=6000;X.lp.Q.value=.7071;
+  X.g=c.createGain();X.g.gain.value=0;X.inp.connect(X.d);X.d.connect(X.lp);X.lp.connect(X.g);X.g.connect(X.sum);
+  const pk=(f,q)=>{const b=c.createBiquadFilter();b.type="peaking";b.frequency.value=f;b.Q.value=q;b.gain.value=0;return b};
+  X.eq=[pk(8060,2.3),pk(7140,2.9),pk(4470,.56)];X.sum.connect(X.eq[0]);X.eq[0].connect(X.eq[1]);X.eq[1].connect(X.eq[2]);
+  v.djOut=mono(c.createGain());X.eq[2].connect(v.djOut);
+  globalThis.ORB_DJX.voces.add(v);globalThis.orbDJX(v,c.currentTime,[0,0,1.6],false)};
+globalThis.orbDJX=function(v,t,P,ramp){const X=v&&v.djx;if(!X)return;const S=globalThis.ORB_DJX;v._djxP=P;
+  const T=(p,x,tau)=>{try{if(ramp){p.cancelScheduledValues(t);p.setTargetAtTime(x,t,tau)}else p.setValueAtTime(x,t)}catch(e){}};
+  const d=Math.max(0,+P[2]||0),el=+P[1]||0;
+  T(X.g.gain,S.reflector?0.4466836*d/(d+.6):0,.05);
+  const cl=x=>Math.min(1,Math.max(0,x)),wu=S.altura?cl((el+10)/70):0,wd=S.altura?cl((10-el)/60):0;
+  T(X.eq[0].gain,12*wu,.03);T(X.eq[1].gain,-15*wd,.03);T(X.eq[2].gain,4.5*(wu-wd),.03)};
 function elevCue(v,t,P,ramp){if(!v.eHs)return;const u=clamp(P[1]/75,-1,1),up=Math.max(0,u),dn=Math.max(0,-u),x=v.dx||{hs:0,ls:0,pr:0};
   const S_=(p,x)=>{try{ramp?p.linearRampToValueAtTime(x,t):p.setValueAtTime(x,t)}catch(e){}};
   S_(v.eHs.gain,4.5*up-6*dn+x.hs);S_(v.eN.frequency,6800+3400*up-1400*dn);S_(v.eN.gain,-(3+4*Math.abs(u)));S_(v.ePr.gain,2*up-1.5*dn+x.pr);S_(v.eLs.gain,2.5*dn-1.2*up+x.ls)}
 // distancia de una voz: todo sale de distInfo (la misma función que ve la consola/IAH) y se programa con rampas lineales cortas → sin «zipper»
-function distApply(v,t,P,k,ramp){const m=v.m,I=distInfo(P[2],m.space,m.hyper,P[0],P[1],v.ren),iso=m.iso;
+function distApply(v,t,P,k,ramp){globalThis.orbDJX(v,t,P,ramp);const m=v.m,I=distInfo(P[2],m.space,m.hyper,P[0],P[1],v.ren),iso=m.iso;
   const S_=(p,x)=>{try{ramp?p.linearRampToValueAtTime(x,t):p.setValueAtTime(x,t)}catch(e){}};
   const D0=Math.round(D_REF/C_SND*v.dop.context.sampleRate)/v.dop.context.sampleRate,dT=v.labDop?v.labDop(t,P,I,ramp):D0;/* retardo fijo: el Doppler físico es inaudible a estas velocidades y su retardo variable quitaba agudos y desfasaba pistas */// LAB (gancho): Doppler por fuente; sin él, dT = I.dop
   S_(v.dop.delayTime,dT);if(v.lowSplit&&LABV.splitDist)LABV.splitDist(v,S_,I,dT,iso);/* LAB (gancho): divisor de graves */S_(v.dAir.frequency,I.air_fc);const gMv=I.g*(v.mv||1);/* realce de movimiento (auditoría 8D) */S_(v.dG.gain,iso==="wet"?0:gMv);S_(v.oG.gain,v.ab?1:iso==="wet"?0:gMv);S_(v.oD.delayTime,v.ab?0:dT);v.dx={hs:I.hs_db,ls:I.body_db,pr:I.pres_db};
@@ -7228,7 +7249,7 @@ const WL=new WeakMap(),WOK=new WeakSet();
 function loadW(c){if(!c.audioWorklet)return Promise.resolve(false);if(!WL.has(c))WL.set(c,c.audioWorklet.addModule(URL.createObjectURL(new Blob([WCODE],{type:"application/javascript"}))).then(()=>{WOK.add(c);return true},()=>false));return WL.get(c)}
 const TANH=(()=>{const n=2049,y=new Float32Array(n);for(let i=0;i<n;i++){const x=(i/(n-1))*2-1;y[i]=Math.tanh(2.5*x)/Math.tanh(2.5)}return y})();
 /* --- ranura de cada voz: entrada → seco (d) / proceso (w) → salida; sin «Máximo 8D», paso directo --- */
-function slot(v){if(v.m8||!v.mono||!v.dop)return;const c=v.c,i=c.createGain(),d=c.createGain(),o=c.createGain();v.mono.disconnect(v.dop);v.mono.connect(i);i.connect(d);d.connect(o);o.connect(v.dop);v.m8={i,d,o,w:null,head:null,nodes:[]}}
+function slot(v){if(v.m8||!v.mono||!v.dop)return;const c=v.c,i=c.createGain(),d=c.createGain(),o=c.createGain();(v.djOut||v.mono).disconnect(v.dop);(v.djOut||v.mono).connect(i);i.connect(d);d.connect(o);o.connect(v.dop);v.m8={i,d,o,w:null,head:null,nodes:[]}}
 LABV.m8bind=(v,s)=>{const P=s.max8d;if(!(P&&P.p))return;slot(v);build(v,s);if(P.on&&(P.p.tr>0||P.p.ex>0)&&!WOK.has(v.c))loadW(v.c).then(ok=>{if(ok&&s._v===v)build(v,s)})};
 LABV.prep=async(c,sc,list)=>{if(list.some(s=>s.max8d&&s.max8d.on&&s.max8d.p&&(s.max8d.p.tr>0||s.max8d.p.ex>0)))await loadW(c)};
 function build(v,s){const M=v.m8;if(!M)return;const c=v.c,rt=!(c instanceof OfflineAudioContext),P=s&&s.max8d,on=!!(P&&P.on&&P.p),wet=on&&P.ab!=="orig"?1:0;
@@ -25136,7 +25157,7 @@ function vPos(v,t,P,k,ramp){const CR=ORB.CRUCE,R0c=CR&&(ORB.cruceR?ORB.cruceR(P)
   const back=Math.max(0,-Math.cos(P[0]*D2R)),hyper=/^v10-/.test(v.ren)?m.hyper-1:0;
   set(v.rpd.delayTime,Math.min(.29,I.rev_pre));set(v.send.gain,I.rev_amp*(1+(.6+hyper)*back*Math.min(1,k))*wR*v.reverb*(globalThis.ORB_DJ_SALA||1)*(iso==="er"?0:1));v.di=I;/* ORB_DJ_SALA: sala dinámica por sección de IAH en vivo */
   if(v.eHs){const e=clamp(P[1]/75,-1,1),up=Math.max(0,e),dn=Math.max(0,-e),x=v.dx;set(v.eHs.gain,4.5*up-6*dn+x.hs);set(v.eN.frequency,6800+3400*up-1400*dn);set(v.eN.gain,-(3+4*Math.abs(e)));set(v.ePr.gain,2*up-1.5*dn+x.pr);set(v.eLs.gain,2.5*dn-1.2*up+x.ls)}
-  const REF=ORB.DIST.REF;ORB.RENDS[v.ren].set(v,t,ORB.xyz(P[0],P[1],REF),[P[0],P[1],REF],k,ramp);v.last=P}
+  const REF=ORB.DIST.REF;ORB.RENDS[v.ren].set(v,t,ORB.xyz(P[0],P[1],REF),[P[0],P[1],REF],k,ramp);v.last=P;globalThis.orbDJX(v,t,P,ramp)}
 
 /* Exporta los parámetros del MISMO vPos/v9Set para el motor C++; no decide movimientos. */
 let NATIVE_CTRL=null;
@@ -25861,7 +25882,7 @@ function rowVoice(id){if(spatialModule){
 const KUDJ=typeof location!=="undefined"&&!/[?&]kuw=0/.test(location.search);
 function kuBusDJ(){const M=ORB.M;if(M._kuDJ&&M._kuDJ.context===ctx)return M._kuDJ;const g=ctx.createGain();g.gain.value=Math.pow(10,2.9/20);g.connect(M.dry);return M._kuDJ=g}
 function kuAttach(x){if(!KUDJ||!x||x.ku||!ctx||!ctx._kuW||typeof HEALING_KU100==="undefined"||!HEALING_KU100.voiceW)return;
-  try{const v=x.v;if(!v||!v.oD||!v.pMg||!v.mono)return;const ku=HEALING_KU100.voiceW(ctx,kuBusDJ(),{gmax:2});if(!ku)return;v.oD.disconnect(ORB.M.dry);v.pMg.disconnect(ORB.M.dry);v.mono.connect(ku.input);x.ku=ku;if(v.last)ku.update(ctx.currentTime,v.last)}catch(e){console.warn("KU100 DJ",e)}}
+  try{const v=x.v;if(!v||!v.oD||!v.pMg||!v.mono)return;const ku=HEALING_KU100.voiceW(ctx,kuBusDJ(),{gmax:2});if(!ku)return;v.oD.disconnect(ORB.M.dry);v.pMg.disconnect(ORB.M.dry);(v.djOut||v.mono).connect(ku.input);x.ku=ku;if(v.last)ku.update(ctx.currentTime,v.last)}catch(e){console.warn("KU100 DJ",e)}}
 function kuPrepare(){if(!KUDJ||!ctx||typeof HEALING_KU100==="undefined"||!HEALING_KU100.prepare)return Promise.resolve(false);return HEALING_KU100.prepare(ctx).then(ok=>{if(ok)for(const x of Object.values(RV))kuAttach(x);return ok}).catch(()=>false)}
 // libera la voz 8D y la cadena de una pista callada (se vuelven a crear al lanzarla)
 function freeRow(id,ch){const web=webVoices.get(id);if(web){web.port.postMessage({stop:true});web.disconnect();web.port.close();webVoices.delete(id)}const dis=n=>{try{n&&n.disconnect&&n.disconnect()}catch(e){}};if(ch){for(const k of ["in","hp","lp","vol","drop","duck","head"])dis(ch[k]);if(ch.eq)for(const n of Object.values(ch.eq))dis(n)}
