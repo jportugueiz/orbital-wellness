@@ -13,6 +13,10 @@
     ["Juntar al centro",'[data-orbit-key="implosion"]'],["Subir",'[data-orbit-key="subir"]'],
     ["Frenar",'[data-orbit-key="frenar"]'],["Volver al inicio",'[data-orbit-key="volver"]']];
   function marcarVacias(){document.querySelectorAll("#pDeskTracks .play-track").forEach(t=>t.classList.toggle("wf-vacia",/vac[ií]a/i.test(t.textContent)&&!t.classList.contains("play-track-background")&&!t.classList.contains("play-track-song")))}
+  function pistas(){const tl=q(".sh-song-tracks");if(!tl)return;let b=q("#wfPistas");
+    if(!b){b=document.createElement("button");b.type="button";b.id="wfPistas";b.onclick=()=>{document.documentElement.classList.toggle("wf-pistas");pistas()};tl.before(b)}
+    const n=tl.children.length,ab=document.documentElement.classList.contains("wf-pistas");b.classList.toggle("hay",n>0);b.textContent="";
+    const s1=document.createElement("span");s1.textContent="Pistas de la canción ("+n+")";const s2=document.createElement("span");s2.textContent=ab?"▾":"▸";b.append(s1,s2)}
   function pintarEstado(){document.querySelectorAll("#wfMov button[data-o]").forEach(b=>{const o=orig(b.dataset.o);b.classList.toggle("on",!!o&&o.getAttribute("aria-pressed")==="true")})}
   function montar(){
     const aside=q("aside.play-controls"),tr=q(".play-transport");if(!aside||!tr||q("#wfMov"))return!!q("#wfMov");
@@ -24,7 +28,7 @@
     MOV.forEach(([n,sel,big])=>{const b=document.createElement("button");b.type="button";b.textContent=n;b.dataset.o=sel;if(big)b.className="wf-big";
       b.onclick=()=>{const o=orig(sel);if(o){o.click();setTimeout(pintarEstado,150)}};g.append(b)});
     tr.after(p);aplicar();pintarEstado();
-    let wt=0;new MutationObserver(()=>{if(wt)return;wt=setTimeout(()=>{wt=0;marcarVacias();pintarEstado()},400)}).observe(q("#play"),{subtree:true,attributes:true,attributeFilter:["aria-pressed","class"],childList:true});
+    let wt=0;new MutationObserver(()=>{if(wt)return;wt=setTimeout(()=>{wt=0;marcarVacias();pintarEstado();pistas()},400)}).observe(document.body,{subtree:true,attributes:true,attributeFilter:["aria-pressed"],childList:true});
     return true;
   }
   const t=setInterval(()=>{if(montar())clearInterval(t)},500);

@@ -30,3 +30,9 @@ html.wf-facil #pDeskTracks{order:2}
 html.wf-facil #pDesk .play-mixer-head{margin-top:4px}
 html.wf-facil #pDeskLibraryGroup{order:1!important}
 html.wf-facil #pDeskTracks{order:3!important;align-content:start}
+/* Pistas de la canción: cerradas en un submenú «Pistas» */
+html.wf-facil .sh-song-tracks{display:none!important}
+html.wf-facil.wf-pistas .sh-song-tracks:not(:empty){display:grid!important;max-height:46vh;overflow:auto;padding-right:2px}
+#wfPistas{display:none}
+html.wf-facil #wfPistas.hay{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #24464f;background:#0f1d22;color:#7fe9f0;font:600 14px/1 system-ui,sans-serif;letter-spacing:.06em;cursor:pointer}
+html.wf-facil.wf-pistas #wfPistas{border-color:#3fe6ee}
