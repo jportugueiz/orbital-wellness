@@ -1,0 +1,32 @@
+/* ORBITAL Wellness · ropa nueva. SOLO presentación sobre la consola original: no cambia motor, círculo ni controles. */
+#msVolverSimple,#msimple{display:none!important}
+/* ---------- MODO FÁCIL ---------- */
+html.wf-facil #pFull,html.wf-facil #pView3D,html.wf-facil .play-plane,html.wf-facil .pel,
+html.wf-facil #pGrupos,html.wf-facil #pWaitingLabel,html.wf-facil #pRec,html.wf-facil .play-led-meter,
+html.wf-facil #pDeskCueBank,html.wf-facil #pDeskMovement,html.wf-facil #pDeskDelete,html.wf-facil #pDeskClearAll,
+html.wf-facil .play-mixer-head #pDeskVisible,html.wf-facil .play-mixer-head .pbtn.sm,
+html.wf-facil #pDeskTracks .play-track.wf-vacia{display:none!important}
+html.wf-facil .play-mixer-head strong{font-size:0}
+html.wf-facil .play-mixer-head strong::after{content:"Tus sonidos";font-size:15px;letter-spacing:.06em}
+html.wf-facil #pDeskLibraryGroup .pbtn,html.wf-facil #pDeskLibraryGroup summary.pbtn{min-height:56px;font-size:15px!important;letter-spacing:.04em}
+html.wf-facil #pPlayB,html.wf-facil #pStopB{width:64px;height:48px;font-size:20px}
+/* panel de movimiento fácil */
+#wfMov{display:none}
+html.wf-facil #wfMov{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;margin-top:6px;
+  background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));border:1px solid #1f3a42}
+#wfMov h3{margin:0 0 2px;font:600 14px/1.2 system-ui,sans-serif;letter-spacing:.12em;color:#7fe9f0;text-transform:uppercase}
+#wfMov p{margin:0 0 4px;color:#8b96a3;font-size:12px}
+#wfMov .wf-g{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#wfMov button{min-height:44px;border-radius:10px;border:1px solid #24464f;background:#0f1d22;color:#d6e6ea;font:500 13px/1.15 system-ui,sans-serif;cursor:pointer;padding:6px}
+#wfMov button:hover{border-color:#3fe6ee}
+#wfMov button.on{background:#3fe6ee;color:#041015;border-color:#3fe6ee}
+#wfMov button.wf-big{grid-column:1/-1;min-height:52px;font-size:14px}
+/* botón Pro / Fácil */
+#wfModo{min-width:98px;font-weight:700;letter-spacing:.08em}
+html.wf-facil #wfModo{background:#16323a;border-color:#3fe6ee;color:#7fe9f0}
+html.wf-facil #pDesk .play-mixer-head{order:0}
+html.wf-facil #pDeskLibraryGroup{order:1;margin:6px 0 10px!important}
+html.wf-facil #pDeskTracks{order:2}
+html.wf-facil #pDesk .play-mixer-head{margin-top:4px}
+html.wf-facil #pDeskLibraryGroup{order:1!important}
+html.wf-facil #pDeskTracks{order:3!important;align-content:start}
