@@ -70,7 +70,7 @@ const W30=(()=>{
 .w3-plato{position:relative;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 42%,#1d2c33 0%,#111d22 45%,#0a1317 72%,#071014 100%);box-shadow:0 0 0 10px #22323a,0 0 0 11px #47dbe455,0 0 0 13px #0b1418,0 0 50px #47dbe422,0 30px 60px #000,inset 0 0 60px #000}
 .w3-plato::before{content:"";position:absolute;inset:-7%;border-radius:50%;background:repeating-conic-gradient(from 0deg,#47dbe455 0deg .5deg,transparent .5deg 6deg);-webkit-mask:radial-gradient(circle,transparent 66%,#000 66.4%,#000 68.5%,transparent 69%);mask:radial-gradient(circle,transparent 66%,#000 66.4%,#000 68.5%,transparent 69%);pointer-events:none}
 .w3-plato::after{content:"";position:absolute;inset:18%;border-radius:50%;border:1px solid #47dbe41c;box-shadow:0 0 0 calc(var(--pz,500px)*.11) #47dbe40a;pointer-events:none}
-.w3-ser{position:absolute;left:50%;top:50%;width:24%;transform:translate(-50%,-50%);filter:drop-shadow(0 0 26px #47dbe488);pointer-events:none;transition:transform 4s ease-in-out}
+.w3-ser{position:absolute;left:50%;top:50%;width:40%;transform:translate(-50%,-50%);filter:drop-shadow(0 0 26px #47dbe488);pointer-events:none;transition:transform 4s ease-in-out}
 .w3-fb{position:absolute;left:50%;transform:translateX(-50%);font-weight:800;font-size:11px;letter-spacing:.14em;color:#5f7782}
 .w3-orb{position:absolute;width:var(--o);height:var(--o);border:0;background:none;padding:0;touch-action:none;cursor:grab;transform:translate(-50%,-50%) scale(var(--k,1));z-index:2}
 .w3-orb .ph{position:absolute;inset:0;border-radius:50%;background:#0c161b center/cover no-repeat;border:2px solid #2a3d47;filter:grayscale(.85) brightness(.5);transition:filter .6s,border-color .6s}
@@ -394,10 +394,11 @@ const W30=(()=>{
     else{PLAY_DESK.applyMotion(s,m[2]);const off=s._w30alt||0;if(off&&s.path&&s.path.pts){s.path.pts.forEach(p=>{p[2]=clamp(p[2]+off,-45,80)});try{s._mo=ORB.mkMotion(s)}catch(e){}s._dirty=true}}
     try{PLAY_DESK.save()}catch(e){}
   }
-  function colocar(f,az,dist,el){
+  const enArrastre=new Set();
+  function colocar(f,az,dist,el,sinGuardar){
     dist=clamp(dist,.4,3);
     if(f.tipo==="stem"){aManual();try{SH_SONGS.moveInCircle(f.id,[az,el??(f.P?.[1]||0),dist])}catch(e){}}
-    else{const s=f.ref;s.dist=dist;Object.assign(s,{path:{type:"still",az0:az,el:clamp(el??s._w30alt??0,-40,70),swing:0,dir:1},live:null,_P:null,_dirty:true});s._w30m="quieto";try{s._mo=ORB.mkMotion(s)}catch(e){}try{PLAY_DESK.save()}catch(e){}}
+    else{const s=f.ref;s.dist=dist;Object.assign(s,{path:{type:"still",az0:az,el:clamp(el??s._w30alt??0,-40,70),swing:0,dir:1},live:null,_P:null,_dirty:true});s._w30m="quieto";try{s._mo=ORB.mkMotion(s)}catch(e){}if(!sinGuardar)try{PLAY_DESK.save()}catch(e){}}
   }
 
   /* ---------- cajones: + sonido, música, fondo, canción, frecuencias ---------- */
@@ -547,7 +548,6 @@ const W30=(()=>{
     return h("div",{},hdr(),h("div",{style:"max-width:560px;margin:8vh auto;padding:0 16px"},h("div",{class:"w3-panel",style:"padding:28px;display:flex;flex-direction:column;gap:14px;text-align:center"},
       h("img",{src:"visuales/ser/orbital_ser_identidad.png",alt:"",style:"width:110px;margin:0 auto;filter:drop-shadow(0 0 22px #47dbe488)"}),
       h("h2",{class:"w3-serif",style:"font-weight:400;font-size:38px;margin:0"},"Sesión completa"),h("p",{class:"w3-note"},"El sonido se apagó despacio. Quédate un momento en silencio."),
-      h("div",{class:"w3-lbl"},"¿CÓMO TE SIENTES?"),h("div",{class:"w3-durs",style:"grid-template-columns:repeat(3,1fr)"},["Mejor","Igual","Peor"].map(t=>h("button",{type:"button",class:"w3-k w3-dur",onclick:()=>guardar(t)},t))),
       h("button",{type:"button",class:"w3-go",onclick:()=>comenzar()},"REPETIR"),h("button",{type:"button",class:"w3-link",onclick:inicio},"Volver al inicio"))));
   }
   let circEl=null,orbsEl=null,progEl=null,timeEl=null,statusEl=null,chsEl=null,rightEl=null,playBtn=null;
@@ -559,7 +559,7 @@ const W30=(()=>{
       h("button",{type:"button",class:"w3-k w3-hk",onclick:inicio},"INICIO")]);
     chsEl=h("section",{class:"w3-panel w3-chs","aria-label":"Mezcla"});
     orbsEl=h("div",{style:"position:absolute;inset:0"});
-    const plato=h("div",{class:"w3-plato",id:"w3plato"},h("img",{class:"w3-ser",id:"w3ser",src:"visuales/ser/orbital_ser_identidad.png",alt:""}),orbsEl,
+    const plato=h("div",{class:"w3-plato",id:"w3plato"},h("img",{class:"w3-ser",id:"w3ser",src:"visuales/ser/orbital_ser_cenital.webp",alt:""}),orbsEl,
       h("span",{class:"w3-fb",style:"top:-10%"},"FRENTE"),h("span",{class:"w3-fb",style:"bottom:-10%"},"ATRÁS"),
       busy?h("div",{class:"w3-busy"},h("span",{class:"w3-serif",style:"font-size:26px"},busy),h("span",{class:"w3-note"},"IAH está preparando el sonido. Tarda unos segundos.")):null);
     circEl=h("section",{class:"w3-circ","aria-label":"Círculo"},plato);
@@ -585,10 +585,10 @@ const W30=(()=>{
     orbsEl.replaceChildren(...L.filter(f=>!f.noOrb).map(f=>{
       const b=h("button",{type:"button",class:"w3-orb","data-k":f.key,"aria-label":f.label,style:"--o:"+(m?50:(L.length>7?62:76))+"px;--c:"+f.color},h("span",{class:"ph",style:f.photo?"background-image:url('"+f.photo+"')":""}),h("span",{class:"gl"}),h("em",{},f.label));
       let drag=false,moved=false;
-      b.addEventListener("pointerdown",e=>{b.setPointerCapture(e.pointerId);drag=true;moved=false;if(sel!==f.key){sel=f.key;pintarLado(fuentes())}});
+      b.addEventListener("pointerdown",e=>{b.setPointerCapture(e.pointerId);drag=true;moved=false;enArrastre.add(f.key);if(sel!==f.key){sel=f.key;pintarLado(fuentes())}});
       b.addEventListener("pointermove",e=>{if(!drag)return;const r=q("#w3plato").getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5,rn=Math.min(.46,Math.hypot(x,y));if(rn<.04)return;moved=true;
-        const az=Math.atan2(x,-y)*180/Math.PI,dist=clamp(rn/.42,.3,1)*2.6;f._drag=[az,f.P?.[1]||0,dist];b.style.left=(50+x*100)+"%";b.style.top=(50+y*100)+"%"});
-      const up=()=>{if(!drag)return;drag=false;if(moved&&f._drag){colocar(f,f._drag[0],f._drag[2]);f._drag=null;setTimeout(()=>pintarLado(fuentes()),60)}};
+        const az=Math.atan2(x,-y)*180/Math.PI,dist=clamp(rn/.42,.3,1)*2.6;f._drag=[az,f.P?.[1]||0,dist];b.style.left=(50+x*100)+"%";b.style.top=(50+y*100)+"%";const now=performance.now();if(!(now-(b._tm||0)<40)){b._tm=now;colocar(f,az,dist,undefined,true)}});
+      const up=()=>{enArrastre.delete(f.key);if(!drag)return;drag=false;if(moved&&f._drag){colocar(f,f._drag[0],f._drag[2]);f._drag=null;setTimeout(()=>pintarLado(fuentes()),60)}};
       b.addEventListener("pointerup",up);b.addEventListener("pointercancel",up);b._f=f;return b}));
     pintarLado(L);
   }
@@ -650,7 +650,7 @@ const W30=(()=>{
     const L=fuentes(),sig=L.map(f=>f.key).join("|")+"#"+(busy?1:0);
     if(sig!==listSig){listSig=sig;try{pintarLista(L)}catch(e){console.error("W30 pintarLista",e&&e.stack)}}
     const m=innerWidth<900;
-    for(const b of orbsEl.children){const f=L.find(x=>x.key===b.dataset.k);if(!f||f._drag)continue;
+    for(const b of orbsEl.children){const f=L.find(x=>x.key===b.dataset.k);if(!f||f._drag||enArrastre.has(f.key))continue;
       const P=f.P||[0,0,1.5],az=(+P[0]||0)*Math.PI/180,el=(+P[1]||0)*Math.PI/180,rn=clamp((+P[2]||1.3)/2.6,.3,1)*.42*Math.max(.35,Math.cos(el));
       b.style.left=(50+Math.sin(az)*rn*100)+"%";b.style.top=(50-Math.cos(az)*rn*100)+"%";
       b.classList.toggle("lit",lit(f));b.classList.toggle("sel",f.key===sel);b.style.setProperty("--k",((f.key===sel?1.1:1)*(1+clamp(+P[1]||0,-40,80)/220)).toFixed(3));
@@ -678,6 +678,7 @@ const W30=(()=>{
     const st2=document.createElement("style");st2.textContent="#msimple,#msVolverSimple{display:none!important}";document.head.append(st2);
     let lastW=innerWidth,rt=0;addEventListener("resize",()=>{if(Math.abs(innerWidth-lastW)<40)return;lastW=innerWidth;clearTimeout(rt);rt=setTimeout(()=>{if(!root.hidden&&!(drawer&&!drawer.hidden))render()},250)});
     render();frame();
+    requestAnimationFrame(()=>{const s=document.getElementById("w30splash");if(s)s.remove()});
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>setTimeout(init,300));else setTimeout(init,300);
   return {on:true,get view(){return view},init,render,comenzar,inicio,terminar,fuentes,irPro,volverPro,paint};
