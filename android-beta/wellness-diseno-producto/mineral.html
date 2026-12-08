@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbital Wellness · Sala de escucha</title>
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="mineral.css"><link rel="stylesheet" href="tinta.css"><link rel="stylesheet" href="zonas.css"><link rel="stylesheet" href="polish.css"><link rel="stylesheet" href="portada.css"><link rel="stylesheet" href="interiores.css">
+</head>
+<body data-skin="mineral" data-vista="inicio">
+<div class="shell">
+ <header class="topbar">
+  <div class="brand"><img class="brandmark" src="assets/marca.png" alt=""><div><strong class="wordmark">ORBITAL</strong><span>Wellness</span></div></div>
+  <span id="nombreZona" hidden></span>
+  <button id="musicaPractica" class="extra" hidden>Música</button><button id="volverSeccion" class="extra" hidden>‹ Volver</button><button class="extra inicio" id="volverInicio" hidden>‹ Inicio</button>
+ </header>
+ <main id="portada" aria-label="Áreas de Wellness">
+   <h1>¿Qué te gustaría hacer hoy?</h1>
+   <nav class="teclado" aria-label="Elegir un área">
+    <button type="button" data-abrir="estudio"><span class="arte" aria-hidden="true"></span><span class="etiqueta"><strong>Estudio</strong><small>Crea tu experiencia</small></span><span class="flecha" aria-hidden="true">›</span></button>
+    <button type="button" data-abrir="healing"><span class="arte" aria-hidden="true"></span><span class="etiqueta"><strong>Sound Healing</strong><small>Escucha un viaje sonoro</small></span><span class="flecha" aria-hidden="true">›</span></button>
+    <button type="button" data-abrir="bano"><span class="arte" aria-hidden="true"></span><span class="etiqueta"><strong>Baño</strong><small>Sumérgete en un tono</small></span><span class="flecha" aria-hidden="true">›</span></button>
+    <button type="button" data-abrir="yoga"><span class="arte" aria-hidden="true"></span><span class="etiqueta"><strong>Yoga</strong><small>Muévete con una guía</small></span><span class="flecha" aria-hidden="true">›</span></button>
+    <button type="button" data-abrir="chakras"><span class="arte" aria-hidden="true"></span><span class="etiqueta"><strong>Chakras</strong><small>Recorre tus siete centros</small></span><span class="flecha" aria-hidden="true">›</span></button>
+    <button type="button" data-abrir="mudras"><span class="arte" aria-hidden="true"></span><span class="etiqueta"><strong>Mudras</strong><small>Practica con las manos</small></span><span class="flecha" aria-hidden="true">›</span></button>
+    <button type="button" data-abrir="instrumentos"><span class="arte" aria-hidden="true"></span><span class="etiqueta"><strong>Instrumentos sagrados</strong><small>Toca con tus manos</small></span><span class="flecha" aria-hidden="true">›</span></button>
+    <button type="button" data-abrir="alma"><span class="arte" aria-hidden="true"></span><span class="etiqueta"><strong>Música para el alma</strong><small>Escoge qué escuchar</small></span><span class="flecha" aria-hidden="true">›</span></button>
+    <button type="button" data-abrir="respiracion"><span class="arte" aria-hidden="true"></span><span class="etiqueta"><strong>Respirar</strong><small>Sigue tu respiración</small></span><span class="flecha" aria-hidden="true">›</span></button>
+    <button type="button" data-abrir="universo"><span class="arte" aria-hidden="true"></span><span class="etiqueta"><strong>El universo</strong><small>Mira el cielo de tu ciudad</small></span><span class="flecha" aria-hidden="true">›</span></button>
+   </nav>
+ </main>
+ <main id="zonaInterior" hidden aria-labelledby="nombreZona"></main>
+ <main class="stage">
+  <section class="instrument" aria-label="Campo de escucha">
+   <div class="scopebar"><span><i class="pilot"></i> Campo de escucha</span><button id="info" aria-label="Información sobre la demostración">i</button></div>
+   <div class="scope">
+    <svg class="dial" id="dial" viewBox="0 0 560 560" role="img" aria-labelledby="dialtitle"><title id="dialtitle">Vista superior del campo sonoro</title>
+     <defs>
+      <radialGradient id="tinta-glass" cx=".4" cy=".29" r=".85"><stop stop-color="#214148"/><stop offset=".58" stop-color="#102b31"/><stop offset="1" stop-color="#07181e"/></radialGradient>
+      <radialGradient id="listener"><stop stop-color="#99b3a4" stop-opacity=".21"/><stop offset="1" stop-color="#526b62" stop-opacity=".03"/></radialGradient>
+      <clipPath id="headcut"><circle cx="280" cy="280" r="47"/></clipPath>
+     </defs>
+     <circle class="disk" cx="280" cy="280" r="225"/>
+     <g id="engraving"></g><g id="routes"></g>
+     <circle cx="280" cy="280" r="47" fill="url(#listener)"/><image href="assets/oyente.webp" x="231" y="231" width="98" height="98" preserveAspectRatio="xMidYMid slice" clip-path="url(#headcut)" opacity=".94"/>
+     <g id="spots"></g>
+    </svg>
+   </div>
+   <div class="legend"><span><i class="keyline"></i>Música</span><span><i class="keyline sea"></i>Fondo</span><span class="orientation">Vista superior</span></div>
+  </section>
+  <aside class="inspector">
+   <div class="sessionhead"><div class="eyebrow">Tu sesión</div><h1>High Valley</h1><p id="subtitle">Viaje sonoro · Envolvente</p></div>
+   <div class="cover"><img src="assets/valle.webp" alt="Ilustración de un lago de montaña de noche"></div>
+   <div class="mix"><h2>Lo que escuchas</h2>
+    <label class="mixrow"><span><b>Música</b><small>High Valley</small></span><output id="musicValue">84 %</output><input id="music" aria-label="Volumen de música" type="range" min="0" max="100" value="84"></label>
+    <label class="mixrow"><span><b>Fondo</b><small id="bedName">Mar</small></span><output id="bedValue">68 %</output><input id="bed" aria-label="Volumen del fondo" type="range" min="0" max="100" value="68"></label>
+   </div>
+   <button class="sessionButton" id="guide"><span aria-hidden="true">＋</span> Crear experiencia</button>
+  </aside>
+ </main>
+ <footer class="transport"><button id="play" class="primary" aria-label="Reproducir muestra"><span id="playGlyph" aria-hidden="true">▶</span></button><div class="transport-title"><b id="playState">Escuchar muestra</b><small>High Valley</small></div><div class="wave"><svg id="waveform" viewBox="0 0 720 40" preserveAspectRatio="none" aria-hidden="true"></svg><input type="range" id="seek" aria-label="Posición en el extracto" min="0" max="45" step=".1" value="0"></div><time id="time">0:00 / 0:45</time><label class="master">General<input type="range" aria-label="Volumen general" id="master" min="0" max="100" value="80"></label></footer>
+</div>
+<dialog id="panel"><div class="sheet"><header><h2 id="panelTitle"></h2><button id="closePanel" aria-label="Cerrar">×</button></header><div id="panelContent"></div></div></dialog>
+<script src="onda.js"></script><script src="sesion.js"></script><script src="bano.js"></script><script src="zonas.js"></script><script src="app.js"></script><script src="catalogo-alma.js"></script><script src="biblioteca-alma.js"></script><script src="portada.js"></script>
+</body></html>

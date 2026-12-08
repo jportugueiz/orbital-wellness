@@ -1,0 +1,65 @@
+#panel:has(.mh-catalogo){width:min(850px,95vw)}
+#panel .mh-catalogo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#panel .mh-catalogo button{margin:0;display:grid;align-content:center;gap:4px;text-align:left;padding:14px 20px;min-height:68px;border:1px solid var(--line);background:var(--raised);color:var(--ink);border-radius:10px;line-height:1.2}
+#panel .mh-catalogo button:hover,#panel .mh-catalogo button[aria-pressed=true]{border-color:var(--accent);background:var(--panel)}
+.mh-catalogo button strong{font-size:clamp(15px,1.25vw,20px)}
+.mh-catalogo button small{color:var(--muted);font-size:13px}
+[data-musica-mesa] .inspector>:not(.mh-mesa),[data-musica-mesa] .legend,[data-musica-mesa] #spots,[data-musica-mesa] #routes,[data-musica-mesa] #info{display:none!important}
+[data-musica-mesa] .instrument{grid-template-rows:36px minmax(0,1fr)}
+[data-musica-mesa] .stage .inspector{padding:clamp(12px,1.7vw,26px);overflow:auto}
+.mh-mesa{color:var(--ink);display:flex;flex-direction:column;gap:clamp(10px,1.7vh,20px);width:100%;min-width:0}
+.mh-mesa header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mh-mesa header h1{font-size:clamp(23px,2vw,39px);line-height:1.08;letter-spacing:-.035em;margin:0}
+.mh-mesa button,.mh-mesa select{min-height:44px;background:var(--raised);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:inherit;cursor:pointer}
+.mh-mesa button[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 18%,var(--panel))}
+.mh-modos,.mh-buses,.mh-coordenadas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mh-modos button{font-weight:650}
+.mh-buses label,.mh-ajuste label{display:grid;align-items:center;gap:3px;min-width:0;font-weight:600}
+.mh-buses label{grid-template-columns:1fr auto}
+.mh-buses input{grid-column:1/-1}
+.mh-mesa input{min-width:0;width:100%;min-height:36px;margin:0;accent-color:var(--accent)}
+.mh-mesa p{margin:0;color:var(--muted);font-size:14px;line-height:1.35}
+.mh-mesa [data-info]:empty{display:none}
+.mh-ajuste{display:grid;gap:8px;padding-top:12px;border-top:1px solid var(--line)}
+.mh-actual{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:12px}
+.mh-actual img{width:52px;height:52px;object-fit:cover;border:1px solid var(--line);border-radius:50%}
+.mh-mesa .mh-coordenadas{grid-template-columns:1fr}
+.mh-mesa [hidden]{display:none!important}
+.mh-ficha{cursor:pointer;touch-action:none;outline:none}
+.mh-ficha .mh-aro{fill:#183238;stroke:#bde3d6;stroke-width:2;vector-effect:non-scaling-stroke}
+.mh-ficha[aria-pressed=true] .mh-aro,.mh-ficha:focus-visible .mh-aro{stroke:#ffe0a3;stroke-width:3.5}
+.mh-nombre{fill:#fff;font:650 13px system-ui,sans-serif;paint-order:stroke;stroke:#0c1920;stroke-width:4;stroke-linejoin:round;pointer-events:none}
+.mh-toque{pointer-events:all}
+#dial[data-mesa-manual] {touch-action:none}
+[data-musica-mesa] .wave #seek{opacity:1;appearance:auto;height:26px;top:50%;transform:translateY(-50%);accent-color:var(--accent);background:transparent}
+@media(min-width:731px) and (max-height:830px){
+  [data-musica-mesa] .stage .inspector{padding:clamp(12px,1.1vw,18px)}
+  .mh-mesa{gap:8px}
+  .mh-mesa header h1{font-size:clamp(20px,1.65vw,28px)}
+  .mh-mesa header button,.mh-mesa p{font-size:13px}
+  .mh-mesa .mh-coordenadas{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .mh-ajuste{gap:6px}
+  .mh-mesa input{min-height:28px}
+}
+@media(max-width:730px){
+  body[data-vista=sesion][data-musica-mesa] .stage{padding:3px 5px 6px;column-gap:0}
+  body[data-vista=sesion][data-musica-mesa] .stage .instrument{grid-template-rows:minmax(0,1fr)}
+  [data-musica-mesa] .instrument .scopebar{display:none}
+  [data-musica-mesa] .stage .dial{width:min(calc(100cqw - 2px),calc(100cqh - 12px))}
+  [data-musica-mesa] .stage .inspector{display:block;padding:7px 10px}
+  .mh-mesa{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
+  .mh-mesa header,.mh-buses,.mh-mesa [data-info],.mh-ajuste{grid-column:1/-1}
+  .mh-mesa header h1{font-size:21px}
+  .mh-mesa header button{font-size:13px;min-height:44px}
+  .mh-mesa [data-ayuda]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .mh-buses label,.mh-ajuste label{font-size:12px}
+  .mh-mesa input{min-height:24px}
+  .mh-ajuste{grid-template-columns:1.1fr 1fr auto;align-items:center;gap:6px;padding-top:4px}
+  .mh-actual{display:block;min-width:0}.mh-actual img{display:none}
+  .mh-ajuste select{font-size:12px;width:100%}
+  .mh-ajuste button,.mh-modos button{font-size:12px;padding:4px;min-height:44px}
+  .mh-mesa .mh-coordenadas{grid-row:2;grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .mh-ajuste [data-solo]{grid-column:3;grid-row:1}
+  #panel .mh-catalogo{gap:6px}
+  #panel .mh-catalogo button{padding:8px;min-height:62px}
+}

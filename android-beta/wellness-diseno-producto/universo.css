@@ -1,0 +1,61 @@
+body[data-area="universo"] {
+  background: radial-gradient(ellipse at 52% 25%, #182936, #090f18 80%);
+}
+.ubicacion-cielo {
+  width: min(92vw, 540px);
+  max-height: min(94dvh, 800px);
+  padding: clamp(18px, 4vw, 32px);
+  overflow: auto;
+  color: #f1f6f6;
+  background: linear-gradient(145deg,#233844,#14212c);
+  border: 1px solid #516975;
+  border-radius: 15px;
+  box-shadow: inset 0 1px #c4e6ef30,0 12px 36px #000a;
+}
+.ubicacion-cielo::backdrop {background:#060c14cc}
+.ubicacion-cielo form {display:grid;gap:12px}
+.ubicacion-cielo h1 {margin:0;color:#f2f7f7;font:600 clamp(23px,5vw,36px)/1.18 system-ui}
+.ubicacion-cielo p {margin:0;font-size:14px;line-height:1.45;color:#c7d8df}
+.universo-marca {font:700 12px/1.4 system-ui;color:#a1decf;letter-spacing:.11em;text-transform:uppercase}
+.ubicacion-cielo fieldset {min-width:0;margin:0;padding:0;border:0;display:grid;gap:9px}
+.ubicacion-cielo [hidden] {display:none!important}
+.ubicacion-cielo label {display:grid;gap:5px;min-width:0;font-size:13px;font-weight:650}
+.ubicacion-cielo :is(input,select) {display:block;width:100%;min-width:0;box-sizing:border-box;color:#f1f7fa;background:#111b24;border:1px solid #516672;border-radius:7px;padding:9px 10px;font:inherit}
+.ubicacion-cielo [data-resultados] {display:grid;gap:5px;max-height:32dvh;overflow:auto}
+.ubicacion-cielo [data-resultados] button {min-height:44px;text-align:start;font:600 15px/1.3 system-ui}
+.ubicacion-cielo [data-resultados] button[aria-pressed="true"] {border-color:#9be0ce;background:#244943}
+.ubicacion-cielo [data-resultados] button[aria-pressed="true"]::before {content:"✓ ";color:#a2efd9}
+.ubicacion-cielo button:focus-visible {outline:2px solid #b6eee2;outline-offset:-3px}
+.ubicacion-cielo button:disabled {opacity:.52}
+.ubicacion-cielo a {color:#b3eee2;text-underline-offset:2px}
+.ubicacion-cielo button {min-height:40px;padding:7px 14px;color:#f2f7f8;border:1px solid #557681;border-radius:8px;background:linear-gradient(#35505c,#21313b);box-shadow:inset 0 1px #dbf8ff2f,0 2px 2px #05090f99;font-weight:650}
+.ubicacion-cielo button[type="submit"] {color:#0a2328;background:linear-gradient(#b6eee2,#70bcad);border-color:#9bddd1}
+.ubicacion-cielo .universo-modo {justify-self:start;padding:3px 0;min-height:32px;color:#a1decf;background:none;border:0;box-shadow:none}
+.ubicacion-cielo .universo-error {color:#ffb6a9}
+.universo-coord {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.universo-form-acciones {display:flex;justify-content:space-between;gap:8px}
+body[data-area="universo"] #skyHud {background:linear-gradient(0deg,#080d16f5 60%,#0b1019bc);color:#eaf5f8}
+body[data-area="universo"] #skyHud .chip {min-height:42px;color:#f2f7f8;background:#172830;border-color:#52707e}
+body[data-area="universo"] #skyHud .chip[aria-pressed="true"] {background:#285148;border-color:#80cbbd}
+body[data-area="universo"] #skyHud .sky-herramientas {gap:6px;flex-wrap:wrap}
+body[data-area="universo"] #skyHud #skyAj {display:inline-flex}
+body[data-area="universo"] #skyHud #skyAjRow.on {display:flex}
+body[data-area="universo"] #skyHud > .small {color:#ddebf0}
+body[data-area="universo"] #skyInfo {min-height:36px}
+body[data-area="universo"] #skyX {color:#edf6fa;background:#182a35;border-color:#557583}
+.universo-biblioteca {width:min(92vw,720px);max-height:88dvh;overflow:auto;background:#14242f;color:#ecf7f7;border:1px solid #526e7a;border-radius:14px;padding:18px}
+.universo-biblioteca::backdrop {background:#020910c9}
+.universo-biblioteca h2 {margin:0 0 14px;font:600 25px/1.2 system-ui}
+.universo-biblioteca :is(button,select) {min-height:40px;margin:4px 6px 4px 0;padding:8px 11px;background:#223842;color:#eaf7fb;border:1px solid #50717d;border-radius:8px;font:inherit}
+.universo-biblioteca button[aria-pressed="true"] {background:#2c544c;border-color:#7fcdbd}
+.universo-biblioteca .alma-pistas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:5px;margin:12px 0}
+.universo-biblioteca .alma-pistas button {margin:0;text-align:left}
+@media (max-width:560px) {
+  body[data-area="universo"] #skyHud .chip {padding-inline:8px;font-size:12px}
+  body[data-area="universo"] #skyInfo {font-size:12px}
+}
+body[data-area="universo"].universo-pantalla :is(#skyHud,#skyX,.s3-cred){display:none!important}
+body[data-area="universo"] #skySalirPantalla:not([hidden]){
+  position:fixed;z-index:10001;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));
+  min-height:44px;padding:8px 13px;border:1px solid #78929a;border-radius:10px;background:#0e1c27e8;color:#fff;font:600 14px system-ui;
+}

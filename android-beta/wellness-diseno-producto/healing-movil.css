@@ -1,0 +1,18 @@
+/* Acciones propias de Sound Healing: nunca comparten celda en teléfono. */
+@media(max-width:730px){
+ body[data-vista=sesion]:not([data-musica-mesa]) .stage .inspector{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;padding:9px 12px}
+ body[data-vista=sesion]:not([data-musica-mesa]) .sessionhead{grid-area:1/1/2/3}
+ body[data-vista=sesion]:not([data-musica-mesa]) .inspector>.sessionButton{grid-area:auto;width:100%;margin:0;min-height:44px;font-size:12px;white-space:normal;align-self:stretch}
+ body[data-vista=sesion]:not([data-musica-mesa]) .inspector>#guide{grid-area:2/1/3/3;background:var(--accent);color:var(--bg);font-size:15px;font-weight:700}
+ body[data-vista=sesion]:not([data-musica-mesa]) .inspector>.mix{grid-area:4/1/5/3;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+ body[data-vista=sesion]:not([data-musica-mesa]) .mixrow span{display:block;min-width:0}.mixrow small{overflow-wrap:anywhere}
+ #panel:has(.guia-wellness){width:calc(100vw - 20px);max-height:calc(100dvh - 24px)}
+ #panel:has(.guia-wellness) .sheet{max-height:calc(100dvh - 24px);padding:12px}
+ .guia-wellness .guia-fila{flex-wrap:wrap;gap:5px}.guia-wellness .guia-fila label{min-width:0;flex:1 1 180px}.guia-wellness select{display:block;width:100%;max-width:100%;min-height:44px}
+ .guia-wellness .guia-acciones{position:sticky;bottom:-12px;background:var(--panel);padding:8px 0;z-index:2}.guia-wellness .guia-acciones .primary{flex:1}
+}
+@media(max-width:730px){
+ body[data-vista=sesion]:not([data-musica-mesa]) .stage{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(140px,1fr) auto}
+ body[data-vista=sesion]:not([data-musica-mesa]) .stage .instrument{grid-area:1/1}
+ body[data-vista=sesion]:not([data-musica-mesa]) .stage .inspector{display:grid;grid-area:2/1;grid-template-rows:auto 44px 44px auto}
+}

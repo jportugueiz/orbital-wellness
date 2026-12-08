@@ -1,0 +1,166 @@
+/* Acabado del instrumento de escucha nocturna. */
+body[data-skin="tinta"] {
+  color-scheme: dark;
+  --bg: #0e181e;
+  --panel: #18282f;
+  --raised: #23383f;
+  --ink: #eff4f2;
+  --muted: #b1c1c1;
+  --line: #3d5155;
+  --accent: #91d6bf;
+  --second: #aac1c5;
+  --scope: #0c222a;
+  --scope-ink: #daeae4;
+  --shadow: 0 12px 32px #07111655;
+  color: var(--ink);
+  background: #101b21;
+  font-family: "Segoe UI Variable Text", "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+body[data-skin="tinta"] .shell {
+  background: linear-gradient(119deg, #24343a 0, #16282f 42%, #122128 82%);
+  box-shadow: inset 0 0 0 1px #91aba62a;
+}
+body[data-skin="tinta"] .topbar {
+  color: #eef4f2;
+  background: linear-gradient(180deg, #23353b, #1b2c32 56%, #19292f);
+  border-color: #0b161b;
+  box-shadow: inset 0 1px #8ba09f42, inset 0 -1px #456064,
+    0 2px 5px #04101757;
+}
+body[data-skin="tinta"] .brandmark {
+  color: #c0dfd3;
+}
+body[data-skin="tinta"] .wordmark {
+  color: #e4efea;
+  letter-spacing: .13em;
+}
+body[data-skin="tinta"] .zones {
+  background: #132027;
+  box-shadow: inset 0 1px 3px #0209088a, 0 1px #e0f2df17;
+}
+body[data-skin="tinta"] .zones button[aria-pressed="true"] {
+  color: #e5fff1;
+  background: linear-gradient(#344b4e, #283e42);
+  border-color: #66817d;
+  box-shadow: inset 0 1px #d0e2d533, inset 0 -2px #91d6bf;
+}
+body[data-skin="tinta"] .extra,
+body[data-skin="tinta"] .choice {
+  background: linear-gradient(155deg, #2f4348, #21343b 72%);
+  color: #e2eae7;
+  border-color: #52696b;
+  box-shadow: inset 0 1px #b7d7d020, 0 1px 2px #0510124a;
+}
+body[data-skin="tinta"] .choice[aria-pressed="true"],
+body[data-skin="tinta"] .choice[aria-selected="true"] {
+  color: #c6f0dc;
+  border-color: #8dc1ad;
+  background: #29453f;
+}
+body[data-skin="tinta"] .instrument {
+  background: radial-gradient(ellipse at 50% 47%, #273d43 0, #1a2b33 67%, #14232a 100%);
+  border-color: #40565b;
+  box-shadow: inset 0 1px #c4d9e026, inset 0 -1px #07131877;
+}
+body[data-skin="tinta"] .scopebar {
+  color: #c1d4d1;
+}
+body[data-skin="tinta"] .scope {
+  isolation: isolate;
+}
+body[data-skin="tinta"] .dial {
+  /* Light sweeps the machined bezel at 11 and 4 o'clock. */
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, transparent 95%, #071317aa 96%, transparent 97.4%),
+    radial-gradient(closest-side, #102b31 83%, #0a1b22 89%, transparent 90%),
+    conic-gradient(from 14deg, #20343c, #536767 11%, #1d3036 22%,
+      #61716e 34%, #263b42 42%, #18282d 56%, #4c605f 75%,
+      #87938c 87%, #35494e 93%, #20343c 100%);
+  box-shadow: 0 0 0 1px #07151a, 0 2px 0 #66807c77,
+    0 8px 18px #07121557, inset 0 1px #d1ddd06b;
+}
+body[data-skin="tinta"] .disk {
+  fill: url(#tinta-glass) #112b33;
+  stroke: #63807e;
+  stroke-width: 1;
+}
+body[data-skin="tinta"] .ring {
+  fill: none;
+  stroke: #59736f;
+  opacity: .62;
+}
+body[data-skin="tinta"] .gridline {
+  stroke: #718e89;
+  opacity: .37;
+}
+body[data-skin="tinta"] .tick {
+  stroke: #98aba0;
+  opacity: .77;
+}
+body[data-skin="tinta"] .axistxt {
+  fill: #c5d6cf;
+  letter-spacing: .11em;
+}
+body[data-skin="tinta"] .origin {
+  stroke: #c6dbce;
+}
+body[data-skin="tinta"] .trace {
+  fill: none;
+  stroke-linecap: round;
+}
+body[data-skin="tinta"] .dot {
+  stroke: #ecfff3;
+  stroke-width: 1.45;
+  filter: drop-shadow(0 2px 2px #061111aa);
+}
+body[data-skin="tinta"] .tag {
+  color: #e7f0ec;
+  fill: #e7f0ec;
+  text-shadow: 0 1px 3px #031418;
+}
+body[data-skin="tinta"] .inspector,
+body[data-skin="tinta"] .sheet {
+  background: linear-gradient(117deg, #25383e, #213339 45%, #1a2b33);
+  color: #e4eeea;
+  border-color: #43595d;
+  box-shadow: inset 0 1px #b2c9c42b;
+}
+body[data-skin="tinta"] .eyebrow {
+  color: #a7c5b9;
+  letter-spacing: .11em;
+}
+body[data-skin="tinta"] .mixrow {
+  border-color: #395057;
+}
+body[data-skin="tinta"] .mixrow input[type="range"] {
+  accent-color: #94cbb9;
+}
+body[data-skin="tinta"] .transport {
+  border-color: #52676a;
+  background: linear-gradient(#273b40, #203238);
+  box-shadow: inset 0 1px #e3f2e419, 0 -3px 8px #0a161a24;
+}
+body[data-skin="tinta"] .primary {
+  color: #0c2c26;
+  background: linear-gradient(165deg, #c2e8d9, #98ceba 69%, #8bbda9);
+  border-color: #c8e1d3;
+  box-shadow: inset 0 1px #f5fff0a8, inset 0 -1px #5a8876, 0 2px 4px #0a171c44;
+  text-shadow: none;
+}
+body[data-skin="tinta"] button:focus-visible,
+body[data-skin="tinta"] input:focus-visible {
+  outline: 2px solid #bee4d5;
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  body[data-skin="tinta"] .choice:hover,
+  body[data-skin="tinta"] .extra:hover {
+    border-color: #94b5aa;
+  }
+  body[data-skin="tinta"] .primary:hover {
+    background: #c1e3d5;
+  }
+}

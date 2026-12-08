@@ -1,0 +1,85 @@
+.stage .scopebar,.stage .legend{min-height:0}.stage .instrument{grid-template-rows:32px minmax(0,1fr) 32px}.stage .dial{width:min(99cqw,98cqh)}
+@media(min-width:731px){.stage .cover{flex:1;max-height:36vh;height:auto}.stage .sessionButton{margin-top:0}}
+@media(max-width:730px){
+ body .shell,body[data-vista=inicio] .shell{grid-template-rows:48px minmax(0,1fr) 64px;min-height:520px}
+ body[data-vista=inicio] .shell{grid-template-rows:48px minmax(0,1fr)}
+ body .topbar{display:flex;padding:0 14px;justify-content:space-between}
+ body[data-vista=sesion] .stage{grid-template-columns:1fr auto;grid-template-rows:auto minmax(0,1fr) auto;align-items:stretch;padding:7px 10px;gap:6px}
+ body[data-vista=sesion] .stage .inspector{display:contents}
+ body[data-vista=sesion] .sessionhead{grid-area:1/1;padding:8px 4px;align-self:center}
+ body[data-vista=sesion] .sessionButton{grid-area:1/2;align-self:center;margin:0}
+ body[data-vista=sesion] .stage .instrument{grid-area:2/1/3/3;display:grid;grid-template-rows:auto minmax(0,1fr) auto;align-content:center}
+ body[data-vista=sesion] .stage .scopebar,body[data-vista=sesion] .stage .legend{padding:10px 12px}
+ body[data-vista=sesion] .mix{grid-area:3/1/4/3;padding:8px 5px;gap:20px}
+ body[data-vista=sesion] .mixrow input{height:40px}
+}
+body[data-vista=inicio] .shell { grid-template-rows:62px minmax(0,1fr); min-height:420px; }
+body[data-vista=inicio] :is(.stage,.transport),body[data-vista=sesion] #portada,button[hidden] {display:none!important}
+#portada {
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-template-rows:repeat(2,minmax(0,1fr)); gap:clamp(8px,1.1vw,18px);
+  padding:clamp(12px,2.15vw,38px); min-height:0; overflow:auto;
+}
+#portada h1 {
+  align-self:center; margin:0; padding-right:7%; max-width:12ch;
+  font-size:clamp(34px,4.45vw,74px); font-weight:500; letter-spacing:-.058em; line-height:1.04;
+}
+.teclado {display:contents}
+.teclado button {
+  position:relative; isolation:isolate; overflow:hidden; min-width:0; min-height:64px;
+  display:flex; align-items:flex-end; justify-content:space-between; gap:6px;
+  text-align:left; padding:clamp(12px,1.7vw,26px); border-radius:13px;
+  color:#f5f7f2; background:#14282a; border:1px solid var(--line);
+  box-shadow:0 2px 4px #0002;
+}
+.teclado .arte {
+  position:absolute; inset:0; z-index:-1; background-image:
+    linear-gradient(0deg,#071515 0%,#0a1c1de0 17%,#0c151d40 57%,#1320210d),var(--foto);
+  background-size:cover; background-position:center;
+}
+.teclado [data-abrir=respiracion] {--foto:url(assets/bosque-foto.png)}
+.teclado [data-abrir=healing] {--foto:url(assets/valle.webp)}
+.teclado [data-abrir=chakras] {--foto:url(assets/chakras.webp)}
+.teclado [data-abrir=bano] {--foto:url(assets/portada-bano.webp)}
+.teclado [data-abrir=mudras] {--foto:url(assets/mudras.jpg)}
+.teclado [data-abrir=estudio] {--foto:url(assets/portada-estudio.webp)}
+.teclado [data-abrir=yoga] {--foto:url(assets/yoga.jpg)}
+.teclado .etiqueta {display:grid; gap:4px; text-shadow:0 1px 4px #000b}
+.teclado strong {font-size:clamp(21px,2vw,38px); font-weight:580; letter-spacing:-.035em;line-height:1.1}
+.teclado small {color:#e1eae4; font-size:clamp(12px,1vw,16px); line-height:1.25}
+.teclado .flecha {font-size:24px;line-height:1;align-self:flex-end}
+.teclado button:hover {border-color:var(--accent)}
+@media(max-width:730px) and (orientation:portrait) {
+  #portada {grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(78px,1fr));gap:8px;padding:10px;}
+  #portada h1 {font-size:clamp(26px,7.4vw,40px);padding-left:5px;}
+  .teclado button {padding:10px; border-radius:10px;}
+  .teclado strong {font-size:clamp(17px,4.5vw,23px)}
+  .teclado small {font-size:12px}
+  .teclado .flecha {display:none}
+}
+@media(max-height:500px) and (orientation:landscape) {
+  body[data-vista=inicio] .shell {min-height:100svh;grid-template-rows:44px minmax(0,1fr)}
+  #portada {padding:8px;gap:6px}
+  #portada h1 {font-size:clamp(23px,4vw,36px)}
+  .teclado button {padding:8px} .teclado strong {font-size:18px} .teclado small {font-size:11px}
+}
+#portada>h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.teclado [data-abrir=alma]{--foto:url(assets/mar-foto.png)}
+#zonaInterior iframe[hidden]{display:none}
+.alma-biblioteca{box-sizing:border-box;max-width:52rem;width:min(94%,52rem);margin:auto;padding:clamp(1rem,3vw,3rem);border:1px solid var(--line);border-radius:18px;background:var(--panel,#14262b);color:var(--ink,#eef5ef);overflow:auto;max-height:85dvh}
+.alma-biblioteca h2{font-size:clamp(24px,3vw,44px);margin:0 0 1rem}
+.alma-biblioteca :is(button,select){padding:.65rem 1rem;min-height:44px;border-radius:9px;margin:.2rem}
+.alma-pistas{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.4rem;margin-block:1rem}
+.alma-pistas button{text-align:left}
+.alma-pistas button[aria-pressed=true]{background:#285e49;color:white}
+@media(max-width:650px){.topbar:has(#volverSeccion:not([hidden])) .brand{display:none}.topbar:has(#volverSeccion:not([hidden])){gap:3px}.topbar #nombreZona{font-size:14px}.topbar .extra{padding-inline:6px}}
+#musicaPractica[data-sonando=true]{border-color:#71c89b;color:#bff2cf}
+#musicaPractica[data-sonando=false]{border-color:#b67177;color:#f6c8ca}
+.teclado [data-abrir=universo]{--foto:url(assets/universo.webp)}
+@media(min-width:1000px){
+  #portada:has(.teclado button:nth-child(9)){grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:730px) and (orientation:portrait){
+  #portada:has(.teclado button:nth-child(9)){grid-template-rows:repeat(5,minmax(86px,1fr))}
+}
+.teclado [data-abrir=instrumentos]{--foto:url(assets/portada-instrumentos.webp)}

@@ -1,0 +1,29 @@
+/* Hardware shared by the two finishes. Keep focus and the native keyboard interaction. */
+.mixrow input,.master input{appearance:none;-webkit-appearance:none;background:transparent;color:var(--ink);height:27px;padding:0;border:0;outline-offset:0}
+.mixrow input::-webkit-slider-runnable-track,.master input::-webkit-slider-runnable-track{height:7px;background:linear-gradient(#192828,#42534f);border-radius:3px;border-top:1px solid #0b1314;box-shadow:0 1px 0 #eef4df55,inset 0 1px 3px #0009}
+.mixrow input::-webkit-slider-thumb,.master input::-webkit-slider-thumb{-webkit-appearance:none;width:27px;height:19px;margin-top:-7px;border:1px solid #51635b;border-radius:4px;background:linear-gradient(90deg,transparent 44%,#25362b 45%,#25362b 49%,#cadbc8 51%,transparent 54%),linear-gradient(180deg,#f5f5de,#b7c0ac 35%,#979e8f 60%,#b1b6ab);box-shadow:inset 1px 1px 1px #fff9,inset -1px -1px 1px #5f675999,0 2px 3px #0006}
+.master input::-webkit-slider-thumb{width:18px;height:15px;margin-top:-5px}
+body[data-skin=tinta] .mixrow input::-webkit-slider-thumb,body[data-skin=tinta] .master input::-webkit-slider-thumb{border-color:#638078;background:linear-gradient(90deg,transparent 43%,#102728 45%,#95ead4 49%,#95ead4 52%,transparent 55%),linear-gradient(180deg,#8a9e98,#53625d 50%,#334846 88%,#5c706b)}
+.mixrow{padding-block:13px 10px}.mix h2{margin-bottom:10px}.instrument{background-image:radial-gradient(ellipse at 50% 50%,transparent 40%,#0001),repeating-linear-gradient(0deg,#ffffff03,#ffffff03 1px,transparent 1px,transparent 4px)}
+.instrument::before,.instrument::after{position:absolute;content:"";width:5px;height:5px;border-radius:100%;bottom:16px;background:linear-gradient(135deg,#718078 38%,#1d2c27 43% 57%,#9ba59a 62%);box-shadow:0 0 0 1px #0002,0 1px 1px #fff3}
+.instrument::before{left:9px}.instrument::after{right:9px}
+.cover{box-shadow:inset 0 0 0 1px #ffffff33,0 1px 2px #0003}.cover::after{content:"";position:absolute;inset:0;box-shadow:inset 0 1px 5px #071217aa;pointer-events:none}
+.legend .keyline{background:#8ce5d7}.legend .keyline.sea{background:repeating-linear-gradient(90deg,#f1c69e 0 4px,transparent 4px 7px)}body[data-skin=mineral] .legend .keyline{background:#91703a}body[data-skin=mineral] .legend .keyline.sea{background:repeating-linear-gradient(90deg,#427b68 0 4px,transparent 4px 7px)}
+@media(max-width:730px){.mixrow{padding:3px 0 0}.instrument::before,.instrument::after{display:none}.mixrow input::-webkit-slider-thumb{width:24px}.master input{height:22px}.sessionButton{margin-top:0}}
+.soundpoint{cursor:pointer;touch-action:manipulation;outline:none}.soundpoint image,.soundpoint text{pointer-events:none}.soundpoint:hover .rim,.soundpoint:focus-visible .rim{stroke:#fff;stroke-width:4}.soundpoint .rim{filter:drop-shadow(0 3px 3px #020d0e99)}
+.fotoajuste{display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px}.fotoajuste img{width:100%;height:130px;object-fit:cover;border-radius:9px;grid-column:1/-1}.fotoajuste input,.fotoajuste button{grid-column:1/-1;min-height:44px}.fotoajuste label{font-weight:600}
+dialog:has(.zona-producto){width:min(900px,96vw)}
+dialog .sheet:has(.zona-producto){width:100%;max-width:100%}
+@media(max-width:730px){
+  body .shell{min-height:550px;grid-template-rows:104px minmax(0,1fr) 66px}
+  body .topbar{grid-template-rows:47px 50px}
+  body .zones button,body .extra,body .sessionButton,body .transport .primary{min-height:44px}
+  body .zones{padding:1px}
+  body .zones button{font-size:13px;font-weight:600}
+  body .mixrow input,body .master input{height:32px;min-height:32px}
+  body .mixrow b{font-size:13px}
+  body .sheet>header button,body .sheet .choice,body .sheet .primary{min-height:44px}
+  body .scopebar button{position:relative}
+  body .scopebar button::after{content:"";position:absolute;inset:-9px}
+  body .wave input{top:-2px;height:44px}
+}

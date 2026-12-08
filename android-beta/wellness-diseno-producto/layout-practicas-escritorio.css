@@ -1,0 +1,49 @@
+@media(min-width:1000px) and (min-height:600px){
+ body[data-area=yoga],body[data-area=mudras],body[data-area=instrumentos]{overflow:hidden}
+ body[data-area=yoga] #movimiento,body[data-area=mudras] #posturas,body[data-area=instrumentos] #santuario{height:100dvh;overflow:hidden}
+ body[data-area] :is(#movimiento .mv-main,#posturas>.ag-wrap,#santuario>.ag-wrap){height:100dvh;max-width:none;padding:14px 22px;box-sizing:border-box}
+ #movimiento .mv-top{margin-bottom:8px}#movimiento .mv-brand h2{font-size:26px!important}
+ #movimiento .mv-hero{padding:8px 14px;margin:0 0 8px;gap:12px}#movimiento .mv-mini{width:70px;height:80px}#movimiento .mv-hero h3{font-size:22px}#movimiento .mv-hero p{margin:3px 0 6px}#movimiento .mv-tabs{margin:4px 0 8px}
+ #movimiento .mv-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ #movimiento .mv-card{height:clamp(130px,22dvh,220px);min-height:0}#movimiento .mv-card-t{padding:12px}#movimiento .mv-card-t strong{font-size:20px}
+ #movimiento .mv-pie{margin:8px 0}#movimiento .mv-legal{margin:6px auto;font-size:11px;line-height:1.3;max-width:none}
+ #movimiento .mv-banner{height:120px;margin-bottom:8px}#movimiento .mv-banner h2{font-size:28px}#movimiento .mv-banner-t{padding:16px}
+ #movimiento .mv-desc{padding:10px 14px;margin:0 0 8px}#movimiento .mv-desc p{margin:0 0 6px}#movimiento .mv-lista{gap:6px}#movimiento .mv-ses{min-height:52px;padding:8px 12px}
+ #posturas .ag-sub,#posturas .tan-intro{margin:4px 0;font-size:13px}#posturas .tan-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+ #posturas .tan-card{height:clamp(180px,29dvh,290px);padding:6px!important}#posturas .tan-card canvas{height:calc(100% - 53px);width:100%;object-fit:contain}#posturas .tan-card b{font-size:18px}#posturas .tan-nota{font-size:11px;line-height:1.3;margin:8px 0}
+ #posturas .tan-det{height:100dvh;overflow:hidden}#posturas .tan-dw{height:100%;padding:12px 22px}#posturas .tan-dg{height:calc(100% - 54px);grid-template-columns:minmax(0,1fr) minmax(340px,.9fr);gap:22px}#posturas .tan-art{height:100%;max-height:100%;min-height:0}#posturas .tan-tx{min-height:0;display:flex;flex-direction:column;font-size:15px}#posturas .tan-tx h2{font-size:30px;margin:8px 0}#posturas .tan-acts{margin-top:auto;padding-top:10px}
+ #santuario .ss-intro{font-size:13px;margin:6px 0}#santuario .ss-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}#santuario .ss-card{height:clamp(165px,28dvh,280px);padding:7px}#santuario .ss-card canvas{height:calc(100% - 60px);width:100%;object-fit:contain}#santuario .ss-card b{font-size:18px}#santuario .ss-link{padding:8px;margin:6px 0}#santuario .ss-link span{font-size:12px}
+ .orb-paginacion{display:flex;justify-content:center;align-items:center;gap:14px;margin:8px 0;min-height:40px}.orb-paginacion button,.orb-secciones button{min-height:38px;padding:7px 16px;border:1px solid var(--line,#49616b);border-radius:9px;background:var(--panel,#152b33);color:inherit}.orb-secciones{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.orb-secciones [aria-selected=true]{background:var(--accent,#68d4d3);color:#07171c}.orb-pagina-texto{flex:1;min-height:0}.orb-pagina-texto p,.orb-pagina-texto li{font-size:15px;line-height:1.45}
+ .alma-biblioteca{max-height:100%;padding:14px!important}.alma-biblioteca .mu-hero{height:130px}.alma-biblioteca .mu-cat{margin:6px 0}.alma-biblioteca .mu-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));overflow:visible}.alma-biblioteca .mu-t{width:auto}.alma-biblioteca .mu-t .th{width:100%;height:clamp(120px,21dvh,220px)}.alma-biblioteca .alma-pistas{grid-template-columns:repeat(4,minmax(0,1fr));margin:8px 0}.alma-biblioteca h2{font-size:26px!important;margin:0 0 8px!important}
+ [data-orb-page-hidden]{display:none!important}
+}
+@media(min-width:1000px) and (min-height:600px){
+ body[data-area=yoga] #movimiento .mv-brand h2{font-size:0!important}body[data-area=yoga] #movimiento .mv-brand h2::after{font-size:26px!important}
+ #santuario .ss-card{height:clamp(125px,21dvh,230px)}#santuario .ss-intro{max-width:none;margin:4px 0;font-size:12px}#santuario .ag-sub{margin:3px 0}#santuario .ss-link{min-height:0;padding:6px;margin:4px 0}#santuario .ss-cred{font-size:11px;margin:3px 0}
+ html body .alma-biblioteca .mu-hero{height:120px!important}html body .alma-biblioteca .mu-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));overflow:visible}html body .alma-biblioteca .mu-t{width:auto}html body .alma-biblioteca .mu-t .th{width:100%;height:clamp(100px,18dvh,200px)}html body .alma-biblioteca .mu-cat{margin:4px 0;font-size:20px}
+}
+@media(min-width:1000px) and (min-height:600px){
+ #movimiento .mv-sheet-in{width:min(1000px,94vw);padding:18px 24px;max-height:95dvh}#movimiento .mv-poses{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));overflow:visible;margin:8px 0}#movimiento .mv-poses figure{width:auto}#movimiento .mv-conds{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}#movimiento .mv-cond{padding:8px}#movimiento .mv-avisos{font-size:13px;line-height:1.3}
+}
+body[data-area=mudras] #posturas .ag-wrap>.tan-nota{display:none!important}
+@media(min-width:850px) and (min-height:500px){
+  body[data-area=mudras] #posturas>.ag-wrap{
+    display:flex;flex-direction:column;height:100dvh;max-width:none;box-sizing:border-box;
+    padding:8px clamp(8px,1.25vw,24px) 8px;gap:4px;
+  }
+  body[data-area=mudras] #tanGrid{
+    flex:1 1 0;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));
+    gap:clamp(6px,1.1vh,14px);margin:0;
+  }
+  body[data-area=mudras] #tanGrid .tan-card:not([hidden]){
+    height:100%;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) auto;
+    grid-template-rows:minmax(0,1fr) auto;align-items:center;gap:5px;padding:6px!important;
+  }
+  body[data-area=mudras] #tanGrid .tan-card canvas{
+    grid-column:1/-1;min-height:0;width:100%;height:100%;aspect-ratio:auto;object-fit:contain;
+  }
+  body[data-area=mudras] #tanGrid .tan-card b,body[data-area=mudras] #tanGrid .tan-card small{
+    margin:0 2px;line-height:1.15;font-size:clamp(12px,1.05vw,20px);
+  }
+  body[data-area=mudras] #tanGrid .tan-card small{font-size:clamp(10px,.85vw,15px);text-align:right}
+}
