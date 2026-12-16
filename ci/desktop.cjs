@@ -20,14 +20,15 @@ async function main(){
    await page.waitForFunction(()=>document.querySelector('#playState')?.textContent==='Escuchando');
    await page.locator('#play').click();
    await page.locator('#volverInicio').click();
-   await page.getByText('Instrumentos sagrados',{exact:true}).first().click();
-   await page.locator('#ssGrid [data-ss]').first().click();
-   await page.getByRole('button',{name:'Grabar instrumento',exact:true}).click();
-   const stop=page.getByRole('button',{name:'Detener y guardar'});
-   await stop.waitFor(); await page.locator('#ssCv').click();
+   await page.locator('[data-abrir="instrumentos"]').click();
+   const instrument=page.frameLocator('iframe[src*="practica-instrumentos"]');
+   await instrument.locator('#ssGrid [data-ss]').first().click();
+   await instrument.getByRole('button',{name:'Grabar instrumento',exact:true}).click();
+   const stop=instrument.getByRole('button',{name:'Detener y guardar'});
+   await stop.waitFor(); await instrument.locator('#ssCv').click();
    await new Promise(ok=>setTimeout(ok,1900));await stop.click();
-   await page.getByRole('button',{name:'Grabar otra toma'}).waitFor();
-   const metrics=await page.evaluate(async()=>{
+   await instrument.getByRole('button',{name:'Grabar otra toma'}).waitFor();
+   const metrics=await instrument.locator('body').evaluate(async()=>{
      const db=await new Promise((ok,no)=>{const q=indexedDB.open('orbital-instrumentos');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
      const rows=await new Promise((ok,no)=>{const q=db.transaction('tomas').objectStore('tomas').getAll();q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
      const buf=await new OfflineAudioContext(2,1,48000).decodeAudioData(await rows[0].blob.arrayBuffer());
