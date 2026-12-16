@@ -1,0 +1,100 @@
+.alma-biblioteca {--acento-alma:#92edff; color:#faf8ff; text-align:left; color-scheme:dark}
+#zonaInterior>section.alma-biblioteca,dialog.alma-biblioteca[open] {
+  box-sizing:border-box; max-width:none; max-height:none; margin:0; padding:0!important;
+  background:#100d21; border:0; border-radius:0; overflow:hidden;
+}
+#zonaInterior>section.alma-biblioteca {width:100%;height:100%}
+dialog.alma-biblioteca[open] {position:fixed;inset:2dvh 2vw;margin:auto;width:96vw;height:96dvh;display:flex;flex-direction:column;border:1px solid #68588d;border-radius:16px}
+dialog.alma-biblioteca::backdrop {background:#060314e6}
+dialog.alma-biblioteca>button {flex:none;align-self:flex-end;min-height:44px;margin:4px 16px 8px;padding:7px 24px}
+.alma-biblioteca .sala-musical {
+  box-sizing:border-box;height:100%;min-height:0;width:100%;display:grid;
+  grid-template: "coleccion centro" minmax(0,1fr) "pie pie" auto / clamp(218px,19vw,344px) minmax(0,1fr);
+  gap:clamp(10px,1.2vw,22px);padding:clamp(12px,1.1vw,20px);
+  background:radial-gradient(ellipse at 42% 72%,#25437545,transparent 56%),radial-gradient(#9989d732 .65px,transparent .95px) 0 0/22px 22px,linear-gradient(115deg,#231b3e,#100d22 60%,#0d0a1d);
+}
+.alma-biblioteca .sala-musical :is(button,select,a) {box-sizing:border-box;margin:0;font-family:inherit;color:inherit}
+.alma-biblioteca .alma-colecciones {grid-area:coleccion;display:flex;flex-direction:column;gap:12px;min-height:0}
+.alma-biblioteca .alma-colecciones h2 {font-weight:600;line-height:1.2;font-family:inherit;font-size:clamp(16px,1.3vw,22px)!important;margin:0!important;letter-spacing:.01em;color:#eeeaff}
+.alma-biblioteca .alma-colecciones nav {display:grid;grid-auto-rows:minmax(48px,1fr);flex:1;min-height:0;gap:clamp(5px,.9vh,12px)}
+.alma-biblioteca .alma-familia {width:100%;display:flex;align-items:center;gap:clamp(9px,1.1vw,20px);text-align:left;min-height:48px;border:1px solid #726989;border-radius:10px;background:#211f33;padding:5px 12px 5px 5px;font-size:clamp(15px,1.25vw,23px);font-weight:580;line-height:1.14}
+.alma-biblioteca .alma-familia img {height:100%;max-height:90px;width:clamp(46px,4.3vw,75px);min-height:0;object-fit:cover;border-radius:6px}
+.alma-biblioteca .alma-familia[aria-pressed=true] {background:linear-gradient(#7364a5,#41356d 18%,#241e48 90%,#68578c);border-color:#8bdefa;color:#b6faff;box-shadow:inset 0 1px #e5dfffaa,0 0 10px #7e60eb62,0 2px 3px #040314}
+.alma-biblioteca .alma-album {display:block;padding:10px 3px;min-height:44px;align-content:center;color:#b6faff;text-decoration:underline;text-underline-offset:4px}
+.alma-biblioteca .alma-elegir {display:none}
+.alma-biblioteca .alma-centro {grid-area:centro;display:grid;grid-template-rows:auto minmax(0,1fr);gap:clamp(8px,1.2vh,18px);min-height:0;min-width:0}
+.alma-biblioteca .alma-cabecera {display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.alma-biblioteca .alma-cabecera h2 {margin:0!important;font-family:inherit!important;font-size:clamp(22px,1.8vw,34px)!important;font-weight:600;line-height:1.2;letter-spacing:-.025em;color:#fff}
+.alma-biblioteca .alma-cabecera>span {white-space:nowrap;font-size:clamp(13px,.95vw,18px);color:#b6faff}
+.alma-biblioteca .alma-discos {display:grid;min-height:0;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:clamp(7px,1vw,18px)}
+.alma-biblioteca .alma-discos[data-cantidad="4"] {grid-template-columns:repeat(2,minmax(0,1fr))}
+.alma-biblioteca .alma-discos[data-cantidad="7"] {grid-template-columns:repeat(4,minmax(0,1fr))}
+.alma-biblioteca .alma-discos:is([data-cantidad="5"],[data-cantidad="7"]) .alma-disco:first-child {grid-row:span 2}
+.alma-biblioteca .alma-disco {position:relative;isolation:isolate;overflow:hidden;min-width:0;min-height:48px;width:100%;padding:0;background:#211d38;border:1px solid #756796;border-radius:12px;box-shadow:inset 0 1px #ebe8ff42,0 4px 7px #05030dba;text-align:left}
+.alma-biblioteca .alma-disco img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.alma-biblioteca .alma-disco:after {position:absolute;inset:0;content:"";background:linear-gradient(180deg,#0c081c33,transparent 26%,#09031e1c 40%,#0e0921d9 84%,#09061afa 100%);z-index:-1}
+.alma-biblioteca .alma-disco[aria-pressed=true] {border:2px solid var(--acento-alma)}
+.alma-biblioteca .alma-play,.alma-biblioteca .alma-duracion {position:absolute;top:12px;border:1px solid #ffffff66;background:#100c24d9;color:white}
+.alma-biblioteca .alma-play {right:12px;display:grid;place-items:center;width:clamp(40px,3.3vw,56px);height:clamp(40px,3.3vw,56px);border-radius:50%;font-size:17px}
+.alma-biblioteca .alma-disco[aria-pressed=true] .alma-play {background:var(--acento-alma);color:#100c24}
+.alma-biblioteca .alma-duracion {left:12px;padding:5px 8px;border-radius:6px;font-size:13px;font-variant-numeric:tabular-nums}
+.alma-biblioteca .alma-ficha {position:absolute;inset:auto 0 0;padding:clamp(12px,1.35vw,25px);display:grid;gap:4px;color:white}
+.alma-biblioteca .alma-ficha b {font-family:inherit;font-size:clamp(19px,1.5vw,30px);font-weight:600;line-height:1.13}
+.alma-biblioteca .alma-ficha small {font-size:clamp(12px,.95vw,17px);line-height:1.28;color:#ede8ff}
+.alma-biblioteca .alma-transporte {grid-area:pie;display:flex;align-items:center;justify-content:space-between;gap:15px;padding-top:8px;border-top:1px solid #675593}
+.alma-biblioteca .alma-transporte p {font-size:clamp(14px,1.1vw,20px);line-height:1.2;margin:0}
+.alma-biblioteca .alma-parar {padding:9px 20px;min-height:46px;border:1px solid #756796;border-radius:8px;background:#2c2444;font-weight:600}
+.alma-biblioteca .alma-parar:disabled {opacity:.5}
+.alma-biblioteca :is(button,a,select):focus-visible {outline:3px solid #9af5ff;outline-offset:2px}
+@media(max-width:800px),(max-height:560px){
+  .alma-biblioteca .sala-musical {grid-template:"coleccion" auto "centro" minmax(0,1fr) "pie" auto/minmax(0,1fr);gap:10px;padding:12px}
+  .alma-biblioteca .alma-colecciones {display:flex;flex-direction:row;align-items:center;gap:8px}
+  .alma-biblioteca .alma-colecciones nav,.alma-biblioteca .alma-colecciones h2 {display:none}
+  .alma-biblioteca .alma-elegir {display:block;min-height:46px;max-width:60%;flex:1;border:1px solid #756796;border-radius:8px;padding:5px 10px;background:#191331;font-size:16px}
+  .alma-biblioteca .alma-album {font-size:13px;margin-left:auto}
+  .alma-biblioteca .alma-discos {overflow-y:auto;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:minmax(128px,1fr)}
+  .alma-biblioteca .alma-discos .alma-disco:first-child {grid-row:auto!important}
+  .alma-biblioteca .alma-cabecera h2 {font-size:24px!important}
+  .alma-biblioteca .alma-duracion {top:6px;left:6px;font-size:11px}
+  .alma-biblioteca .alma-play {top:6px;right:6px;width:32px;height:32px;font-size:12px}
+  .alma-biblioteca .alma-ficha {padding:9px}.alma-biblioteca .alma-ficha b {font-size:17px}
+}
+
+body[data-skin]:has(#zonaInterior>section.alma-biblioteca) .topbar {
+  background:linear-gradient(#241c3a,#100e21);border-color:#675593
+}
+.alma-biblioteca .alma-colecciones h2::before,
+.alma-biblioteca .alma-cabecera h2::before {
+  content:"✧";color:#86ecff;margin-right:.38em;text-shadow:0 0 12px #66cfff
+}
+.alma-biblioteca button.alma-familia[aria-pressed=false],
+.alma-biblioteca .alma-parar,dialog.alma-biblioteca>button,
+body:has(#zonaInterior>section.alma-biblioteca) #volverInicio {
+  color:#faf8ff;background:linear-gradient(#6b637e 0,#39344d 9%,#29263c 45%,#211f33 52%,#181626 92%,#38334c);
+  border:1px solid #726989;border-bottom-color:#060510;border-radius:9px;
+  box-shadow:inset 0 1px #ebe8ff66,inset 1px 0 #f2eaff29,inset 0 -2px #0e0b19,0 3px 4px #05030dba;
+  text-shadow:0 1px 2px #000;font-weight:600
+}
+.alma-biblioteca .alma-disco .alma-play {
+  background:linear-gradient(#665f82ed,#302747ed 22%,#120f27ed 85%,#363051);
+  border-color:#bcb5dd;color:#e4faff;box-shadow:inset 0 1px #ebe8ff88,0 2px 5px #05030dba
+}
+.alma-biblioteca .alma-ficha {text-shadow:0 1px 3px #060314}
+.alma-biblioteca .alma-disco[aria-pressed=true] {box-shadow:0 0 12px #65dfff70}
+.alma-biblioteca button:enabled:hover,body:has(#zonaInterior>section.alma-biblioteca) #volverInicio:hover {
+  border-color:#99eeff;filter:brightness(1.11)
+}
+.alma-biblioteca .alma-parar:enabled::before {content:"■  ";color:#9af5ff}
+
+/* Algunos fondos originales incluyen el título impreso en su borde superior. */
+.alma-biblioteca .alma-disco img[src*="/iah_m"] {
+  top:-22%;height:122%;object-position:center 53%
+}
+
+
+.alma-biblioteca .alma-nivel input[type=range]{appearance:none;display:block;width:100%;height:30px;border:0;padding:0;box-sizing:border-box;cursor:pointer;background:linear-gradient(#09071a,#080718) center/100% 7px no-repeat,repeating-linear-gradient(90deg,#9289ba99 0 1px,transparent 1px 5%) center/100% 16px no-repeat;opacity:1}
+.alma-biblioteca .alma-nivel input[type=range]::-webkit-slider-runnable-track{height:7px;border-radius:5px;background:linear-gradient(#02010a,#120f27);box-shadow:inset 0 2px 3px black,0 1px 1px #9182b8}
+.alma-biblioteca .alma-nivel input[type=range]::-webkit-slider-thumb{appearance:none;width:35px;height:26px;margin-top:-10px;border:1px solid #100d1d;border-radius:5px;background:linear-gradient(90deg,transparent 44%,#063c55 44% 46%,#96ffff 46% 54%,#063c55 54% 56%,transparent 56%),linear-gradient(90deg,#464457,#e6e5fc 12%,#88869f 23%,#494962 48%,#72718c 72%,#dddced 88%,#444157);box-shadow:inset 0 2px #ffffff85,inset 0 -3px #11102688,0 3px 5px #030214}
+.alma-biblioteca .alma-nivel input[type=range]{width:clamp(140px,19vw,320px);max-width:100%}
+.alma-biblioteca .alma-nivel output{min-width:4ch;font-variant-numeric:tabular-nums}
+.alma-biblioteca .alma-nivel input:focus-visible{outline:2px solid #96ffff;outline-offset:3px}

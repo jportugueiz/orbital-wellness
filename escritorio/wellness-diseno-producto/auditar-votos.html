@@ -1,0 +1,11 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Selección final · Wellness</title><style>body{margin:0}iframe{display:block;width:100%;height:100dvh;border:0}</style><iframe title="Selección final" allow="autoplay"></iframe><script type="module">
+const f=document.querySelector("iframe"), origin="http://127.0.0.1:18794";
+const old=JSON.parse(localStorage.getItem("wellness-revision-banco300-v1")||"{}"),pre="orbital.consola-antigua.voto.";
+const catalog=await (await fetch("estudio-catalogo.json")).json();
+const rows=catalog.filter(t=>(localStorage.getItem(pre+t.url)||old[t.url])?.toLowerCase().replace("í","i")==="si");
+const list=new DOMParser().parseFromString(await (await fetch("consola-antigua-sonidos.html")).text(),"text/html");
+const seen=new Set(rows.map(t=>t.url));
+for(const b of list.querySelectorAll("[data-url]")){const url=b.dataset.url;if(!seen.has(url)&&localStorage.getItem(pre+url)==="Sí"){const [categoria,familia]=b.closest("details").querySelector("summary").textContent.split(" · ");rows.push({url,categoria,familia,nombre:b.getAttribute("aria-label").replace(/^Escuchar /,"")});seen.add(url)}}
+window.addEventListener("message",e=>{if(e.origin===origin&&e.source===f.contentWindow&&e.data?.kind==="banco-listo")f.contentWindow.postMessage({kind:"aprobados",rows,votos:{old,tomas:Object.fromEntries(Object.keys(localStorage).filter(k=>k.startsWith(pre)).map(k=>[k.slice(pre.length),localStorage.getItem(k)]))}},origin)});
+f.src=origin+"/auditar-votos.html";
+</script></html>

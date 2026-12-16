@@ -1,0 +1,11 @@
+const {chromium}=require(process.env.USERPROFILE+'/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const fs=require('fs'),path=require('path');
+(async()=>{const b=await chromium.launch({channel:'msedge',args:['--mute-audio']});try{
+ const p=await b.newPage();const root=process.argv[2];await p.route('http://orbital.test/**',async r=>{const f=path.join(root,decodeURIComponent(new URL(r.request().url()).pathname));if(fs.existsSync(f)&&fs.statSync(f).isFile())await r.fulfill({path:f});else await r.abort()});
+ await p.goto('http://orbital.test/wellness-diseno-producto/tinta.html',{waitUntil:'domcontentloaded'});
+ await p.locator('[data-abrir="alma"]').first().click();const range=p.getByRole('slider',{name:'Volumen de Música para el alma'});await range.waitFor();if(await p.getByRole("link",{name:/Abrir álbum original/}).count())throw Error("Enlace presente");await p.waitForFunction(()=>{const e=document.querySelector(".alma-nivel input");return e && getComputedStyle(e).appearance==="none" && getComputedStyle(e).backgroundImage.includes("repeating-linear-gradient")});if(await range.inputValue()!=='80')throw Error('Nivel inicial');
+ const f=p.frameLocator('iframe[src*="practica-alma.html"]');await f.locator('body').waitFor({state:'attached'});const player=p.frames().find(x=>x.url().includes('practica-alma.html'));await player.waitForFunction(()=>!!window.MusicaAlma);
+ await player.evaluate(()=>{const ctx=new AudioContext(),dest=ctx.createGain(),orig=AudioNode.prototype.connect; dest.connect(ctx.destination); AudioNode.prototype.connect=function(to,...rest){if(to===dest)window.qaNivel=this;return orig.call(this,to,...rest)};Object.defineProperty(window,"WellnessEspejo",{value:{preparar:async()=>{await ctx.resume();return true},contexto:()=>ctx,destino:()=>dest},configurable:true})});
+ await p.locator('[data-mu="sh-night-of-the-dunes"]').click();await player.waitForFunction(()=>window.MusicaAlma.pista()==='sh-night-of-the-dunes',{},{timeout:20000});
+ for(const n of [0,100,65]){await range.fill(String(n));await player.waitForTimeout(400);const g=await player.evaluate(()=>qaNivel.gain.value);if(Math.abs(g-n/100)>.005)throw Error('gain '+g);console.log(n,g)}
+}finally{await b.close()}})().catch(e=>{console.error(e);process.exit(1)})

@@ -1,0 +1,63 @@
+body[data-vista="zona"] .shell {
+  grid-template-rows: 62px minmax(0, 1fr);
+  min-height: 0;
+}
+body[data-vista="zona"] :is(#portada, .stage, .transport),
+#zonaInterior[hidden], #nombreZona[hidden] { display: none; }
+.topbar #nombreZona {
+  margin-inline-end: auto;
+  padding-inline-start: 22px;
+  border-inline-start: 1px solid var(--line);
+  font-size: clamp(15px, 1.5vw, 20px);
+  font-weight: 580;
+  letter-spacing: -.025em;
+}
+.topbar .inicio { min-height: 44px; flex: none; white-space: nowrap; }
+#zonaInterior { min-height: 0; min-width: 0; overflow: auto; }
+#zonaInterior iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--bg); }
+#zonaInterior .zona-producto {
+  padding: clamp(12px, 2vh, 24px) clamp(12px, 2.2vw, 34px);
+  height: 100%;
+}
+#zonaInterior .zp-layout { min-height: 100%; grid-template-columns: minmax(0, 1fr) clamp(270px, 28vw, 430px); }
+#zonaInterior .zp-campo { max-width: min(100%, 77dvh); }
+#zonaInterior .zp-controles {
+  align-self: stretch; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 14px; padding: clamp(14px, 2vw, 30px);
+}
+#zonaInterior h3 { margin: 0; }
+.bano-titulo { margin:0; font-size:clamp(23px,2.6vw,38px); line-height:1.1; letter-spacing:-.045em; font-weight:550; }
+.zona-producto .bano-play { min-height:52px; font-size:17px; }
+.bano-opciones { display:grid; gap:15px; }
+.bano-opciones[hidden] { display:none; }
+.bano-opciones p {color:var(--muted);font-size:14px;line-height:1.45}
+.bano-opciones summary {cursor:pointer;padding:10px 0;color:var(--muted);font-size:14px;}
+#zonaInterior .zp-layout > div:first-child > p { text-align: center; color: var(--muted); font-size: .85rem; }
+@media (max-width: 730px) {
+  body[data-vista="zona"] .shell { grid-template-rows: 52px minmax(0, 1fr); }
+  .topbar #nombreZona { padding-inline-start: 10px; }
+  .topbar:has(#nombreZona:not([hidden])) { gap: 10px; }
+  .topbar:has(#nombreZona:not([hidden])) .brand > div { display: grid; gap: 0; }
+  #zonaInterior .zp-layout { grid-template-columns: 1fr; gap: 8px; }
+  #zonaInterior .zp-campo { max-width: min(100%, 47dvh); width: 100%; }
+}
+
+/* El texto usa su propia línea incluso con las métricas de Segoe UI en Windows. */
+#portada h1, .sessionhead h1, .bano-titulo { line-height: 1.28; }
+.sessionhead p { line-height: 1.45; }
+.guia-fila { gap: 12px; }
+.guia-fila span, .sheet header h2 { min-width: 0; overflow-wrap: anywhere; }
+.sheet > header #closePanel { flex: 0 0 44px; }
+.guia-fila button { max-width: 100%; }
+#zonaInterior .zona-producto { min-height: 100%; height: auto; }
+#zonaInterior .zp-layout { min-height: calc(100svh - 62px - 2 * clamp(12px, 2vh, 24px)); }
+@media (max-width: 730px) {
+  body[data-vista=sesion] .sessionhead { min-width: 0; }
+  body[data-vista=sesion] .sessionhead p { margin-top: 3px; }
+  #zonaInterior .zp-layout { min-height: 0; }
+}
+@media (max-width: 590px) and (orientation: landscape) {
+  #portada { grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: repeat(4,minmax(86px,auto)); }
+  #portada h1 { max-width: none; font-size: clamp(21px,4.3vw,27px); padding-right: 4px; }
+  .teclado .flecha { display: none; }
+}

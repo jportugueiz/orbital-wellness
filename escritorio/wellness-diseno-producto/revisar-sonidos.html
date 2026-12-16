@@ -1,0 +1,27 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Selección de sonidos · Wellness</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#112022;color:#eff5ee;font:16px system-ui}header{position:sticky;top:0;background:#152829;padding:12px 18px;border-bottom:1px solid #466060;z-index:1}h1{font:26px Georgia;margin:0 0 5px}main{padding:0 14px 30px}h2{color:#b5e1cf}h3{margin:1.2em 0 .4em}article{display:flex;align-items:center;gap:6px;padding:8px 0;border-top:1px solid #33484a}article span{flex:1;min-width:0;overflow-wrap:anywhere}button{padding:7px 10px;min-height:40px;color:inherit;background:#23393b;border:1px solid #547174;border-radius:8px;cursor:pointer}button[aria-pressed=true][data-v=si]{background:#246047}button[aria-pressed=true][data-v=no]{background:#803f43}audio{width:100%;height:34px;margin-top:6px}#estado{font-size:14px;color:#b7d3cd}</style>
+<header><h1>Selección de sonidos</h1><div id="cuenta"></div><audio controls preload="none"></audio><div id="estado" role="status">Elige un sonido para escucharlo.</div></header><main></main>
+<script type="module">
+const main=document.querySelector('main'),audio=document.querySelector('audio'),estado=document.querySelector('#estado'),key='wellness-revision-banco300-v1';
+const marcas=JSON.parse(localStorage.getItem(key)||'{}');
+const animales=['Aves','Mamíferos','Anfibios y reptiles','Insectos','Vida marina'];
+let actual,boton;
+function contador(){const v=datos.map(p=>marcas[p.url]);cuenta.textContent=v.filter(x=>x==='si').length+' sí · '+v.filter(x=>x==='no').length+' no · '+v.filter(x=>!x).length+' pendientes';}
+function pinta(){if(boton)boton.textContent=audio.paused?'▶':'Ⅱ'}
+audio.onpause=audio.onplay=audio.onended=pinta;
+audio.onerror=()=>estado.textContent='No se pudo reproducir '+(actual?.nombre||'el sonido');
+const datos=(await (await fetch('estudio-catalogo.json')).json()).filter(p=>p.categoria!=='Música');
+for(const familia of ['Naturaleza','Animales','Instrumentos']){
+ const grupo=datos.filter(p=>(p.categoria==='Paisajes'?'Naturaleza':animales.includes(p.familia)?'Animales':'Instrumentos')===familia);
+ const h=document.createElement('h2');h.textContent=familia+' · '+grupo.length;main.append(h);
+ for(const sub of [...new Set(grupo.map(p=>p.familia))]){
+ const h=document.createElement('h3');h.textContent=sub;main.append(h);
+ for(const p of grupo.filter(p=>p.familia===sub)){
+ const fila=document.createElement('article'),nombre=document.createElement('span'),play=document.createElement('button');
+ nombre.textContent=p.nombre; nombre.title=p.original||p.nombre;play.textContent='▶';play.setAttribute('aria-label','Escuchar '+p.nombre);
+ play.onclick=async()=>{if(actual===p&&!audio.paused){audio.pause();return}if(actual!==p){audio.pause();if(boton)boton.textContent='▶';actual=p;boton=play;audio.src=p.url}estado.textContent=p.nombre+' · '+(p.original||sub);try{await audio.play()}catch(e){if(e.name!=='AbortError')estado.textContent='No se pudo reproducir '+p.nombre}};
+ fila.append(play,nombre);
+ for(const [v,t] of [['si','Sí'],['no','No']]){const b=document.createElement('button');b.dataset.v=v;b.textContent=t;b.setAttribute('aria-pressed',String(marcas[p.url]===v));b.onclick=()=>{if(marcas[p.url]===v)delete marcas[p.url];else marcas[p.url]=v;localStorage.setItem(key,JSON.stringify(marcas));for(const otro of fila.querySelectorAll('[data-v]'))otro.setAttribute('aria-pressed',String(marcas[p.url]===otro.dataset.v));contador()};fila.append(b)}main.append(fila);
+ }}}
+contador();
+</script></html>
